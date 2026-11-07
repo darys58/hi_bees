@@ -74,6 +74,14 @@ https://darys.pl/cbt_hi_mailing.php?klucz=KLUCZ&tryb=wyslij&ile=40
 - Zamknięcie karty nie przerywa porcji w połowie. Uruchomienie w drugim oknie jest zablokowane.
 - Po trzech błędach z rzędu skrypt sam przerywa wysyłkę. Wtedy sprawdź SMTP.
 
+**d) Jeden mail na adres spoza bazy** (np. ktoś bez konta w `bees`):
+```
+https://darys.pl/cbt_hi_mailing.php?klucz=KLUCZ&tryb=pojedynczy&do=ktos@przyklad.pl&jezyk=pl
+```
+- `jezyk` = `pl`, `en` albo `de`. Temat bez „[TEST]”, taki jak przy zwykłej wysyłce.
+- Adres trafia do `wyslane.txt`, więc jeśli jest też w bazie, porcje go pominą.
+- Drugi raz na ten sam adres tylko z `&ponownie=1`. Adresy z `wypisani.txt` są zawsze pomijane.
+
 ## 5. Po wysyłce
 
 - **Usuń `cbt_hi_mailing.php` z serwera** albo wyczyść w nim `HB_MAILING_KLUCZ`.

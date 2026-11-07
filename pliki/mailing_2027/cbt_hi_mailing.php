@@ -8,6 +8,8 @@
 //  cbt_hi_mailing.php?klucz=KLUCZ&tryb=podglad        - liczby odbiorców wg języka, nic nie wysyła
 //  cbt_hi_mailing.php?klucz=KLUCZ&tryb=test           - trzy wersje (PL, EN, DE) na adres HB_MAILING_TEST
 //  cbt_hi_mailing.php?klucz=KLUCZ&tryb=wyslij&ile=40  - kolejna porcja; powtarzać, aż "zostało: 0"
+//  cbt_hi_mailing.php?klucz=KLUCZ&tryb=pojedynczy&do=ADRES&jezyk=pl - jeden mail na adres spoza bazy
+//      (zapis do wyslane.txt; drugi raz tylko z &ponownie=1)
 //
 //Wysłane adresy trafiają do mailing_2027/wyslane.txt - ponowne uruchomienie NIE wysyła drugi raz.
 //Pominięci: mailing_2027/wypisani.txt, jeden adres w wierszu (np. ktoś wprost poprosił o brak maili).
@@ -122,6 +124,23 @@ if ($tryb === 'test') {
 		echo strtoupper($jez).': '.($blad === '' ? 'wysłany' : 'BŁĄD - '.$blad)."\n";
 	}
 	exit;
+}
+
+//--- pojedynczy: jeden mail na adres spoza bazy (do=adres, jezyk=pl/en/de), zapis do wyslane.txt ---
+if ($tryb === 'pojedynczy') {
+	if ($niegotowe) exit("niewpisana data [[...]] w: ".implode(', ', $niegotowe)." - uzupełnij DATA_REGULAMINU w generuj_maile.py\n");
+	$adres = strtolower(trim(isset($_GET['do']) ? (string)$_GET['do'] : ''));
+	if (!filter_var($adres, FILTER_VALIDATE_EMAIL)) exit("podaj poprawny adres w parametrze do=\n");
+	$jez = strtolower(trim(isset($_GET['jezyk']) ? (string)$_GET['jezyk'] : ''));
+	if (!isset($tematy[$jez])) exit("podaj język w parametrze jezyk= (pl, en albo de)\n");
+	$wypisani = hbMailingLista(HB_MAILING_KATALOG.'/wypisani.txt');
+	if (isset($wypisani[$adres])) exit("$adres jest na liście wypisani.txt - nie wysyłam\n");
+	$wyslane = hbMailingLista(HB_MAILING_KATALOG.'/wyslane.txt');
+	if (isset($wyslane[$adres]) && !isset($_GET['ponownie'])) exit("$adres już dostał mail (wyslane.txt); żeby wysłać jeszcze raz, dopisz &ponownie=1\n");
+	$blad = hbMailingWyslij($adres, $tematy[$jez], $tresci[$jez]);
+	if ($blad !== '') { error_log('cbt_hi_mailing do '.$adres.': '.$blad); exit("BŁĄD ($jez) $adres: $blad\n"); }
+	if (!isset($wyslane[$adres])) file_put_contents(HB_MAILING_KATALOG.'/wyslane.txt', $adres."\n", FILE_APPEND | LOCK_EX);
+	exit("wysłany ($jez) na $adres\n");
 }
 
 //--- odbiorcy z bazy: unikalne adresy, język z najnowszego konta o tym adresie ---
