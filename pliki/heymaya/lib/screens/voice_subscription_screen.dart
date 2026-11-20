@@ -8,7 +8,7 @@ import '../models/memory.dart';
 import '../globals.dart' as globals;
 import 'voice_vosk_screen.dart';
 
-//Ekran subskrypcji sterowania głosem (08.10.2026, etap 4 planu pliki/plan_subskrypcja_glos.md).
+//Ekran subskrypcji sterowania głosem (08.10.2026, etap 4 planu pliki/plany/plan_subskrypcja_glos.md).
 //Otwierany z przycisku "Sterowanie głosem" po końcu okresu (argument {'zGlosu': true} - po zakupie
 //od razu przechodzi do sterowania) i z Ustawień → Sterowanie głosem → Subskrypcja.
 //Treść wymagana przez sklepy: cena za rok w walucie sklepu, informacja o automatycznym odnawianiu

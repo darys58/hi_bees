@@ -427,7 +427,7 @@ class VoskEngine {
   //
   // ZALEŻNA OD JĘZYKA od 04.09.2026. Wcześniej stała "hej maja" była na
   // sztywno, także dla angielskiego - a słowa "hej" NIE MA w słowniku modelu
-  // vosk-model-small-en-us-0.15 (sprawdzone w pliki/vosk_slownik_eng.txt).
+  // vosk-model-small-en-us-0.15 (sprawdzone w pliki/glos/vosk_slownik_eng.txt).
   // Vosk po cichu pomija słowa spoza słownika, więc detektor po angielsku
   // nie miał czego rozpoznawać, a zapasowe szukanie w tekście też nie miało
   // szans trafić. Efekt: podyktowanej notatki NIE DAŁO SIĘ zakończyć głosem -

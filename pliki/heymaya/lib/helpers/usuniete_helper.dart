@@ -11,7 +11,7 @@ import 'photo_helper.dart'; //ścieżka zdjęcia w bieżącym katalogu aplikacji
 import 'eksport_kod.dart';
 import 'serwer_token.dart';
 
-//SYNCHRONIZACJA USUNIĘĆ z chmurą (16.10.2026, pliki/plan_synchronizacja_usuniec.md).
+//SYNCHRONIZACJA USUNIĘĆ z chmurą (16.10.2026, pliki/plany/plan_synchronizacja_usuniec.md).
 //Usunięcia lokalne trafiają do kolejki w tabeli "usuniete" (DBHelper.zglosUsuniete).
 // - wyslij: kolejka -> cbt_hi_usuniete.php, ZAWSZE przed wierszami (każdy eksport i przed importem),
 // - zastosuj: po imporcie lista usuniętych z chmury (cbt.php?d=f_usuniete) + to, co nadal czeka

@@ -104,7 +104,7 @@ enum Zrodlo {
 // LISTA JEST GENEROWANA, NIE PISANA RĘCZNIE. Po każdej zmianie .yml odtwórz ją
 // (i _anchorWords niżej) skryptem — inaczej POC testuje inną gramatykę niż ta,
 // którą właśnie poprawiłeś:
-//   python3 pliki/vosk_gramatyka_test.py --oov      ← musi dać „BRAK: 0"
+//   python3 pliki/glos/vosk_gramatyka_test.py --oov      ← musi dać „BRAK: 0"
 // Docelowo parser przeczyta .yml jako asset i te trzy listy znikną.
 //
 // Stan na 01.08.2026: 209 słów literalnych, ZERO spoza słownika modelu.
@@ -173,7 +173,7 @@ final List<String> _numberWords = [
 // w vosk_slownik_pl.txt nie występuje — 0 trafień na 244 431 słów. Wpisane
 // wprost zostałoby po cichu pominięte („Ignoring word missing in vocabulary").
 //
-// ROZSTRZYGNIĘTE POMIAREM (01.08.2026, `pliki/vosk_gramatyka_test.py` na dwóch
+// ROZSTRZYGNIĘTE POMIAREM (01.08.2026, `pliki/glos/vosk_gramatyka_test.py` na dwóch
 // nagraniach usera, 17 wypowiedzi „nakrop X procent"). Zamiast zgadywać
 // transkrypcję fonetyczną, puszczono nagrania w trybie WOLNYM (pełne 244 tys.
 // słów) i odczytano, co model naprawdę słyszy: „na grób" 13×, „na krok" 3×,

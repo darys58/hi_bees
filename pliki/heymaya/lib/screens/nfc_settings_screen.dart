@@ -107,7 +107,7 @@ class _NfcSettingsScreenState extends State<NfcSettingsScreen> {
             groupValue: _selectedMode,
             onChanged: (value) => _onModeChanged(value!),
           ),
-          //KODY QR (15.10.2026, plan pliki/plan_kody_qr.md) - etap 1: wydruk;
+          //KODY QR (15.10.2026, plan pliki/plany/plan_kody_qr.md) - etap 1: wydruk;
           //wybór czytnika NFC / QR dojdzie w etapie 2 (odczyt)
           Divider(height: 1),
           Padding(

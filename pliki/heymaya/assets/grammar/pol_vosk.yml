@@ -25,8 +25,8 @@
 # 02.08.2026 jest OPCJONALNE - patrz "SŁOWO »PROCENT« GINIE" na końcu pliku.
 #
 # Po każdej zmianie warto uruchomić (w kontenerze, bez telefonu):
-#   python3 pliki/vosk_gramatyka_test.py --oov     # słowa spoza słownika modelu
-#   python3 pliki/vosk_parser_ref.py --test        # 100 komend z lista_komend.txt
+#   python3 pliki/glos/vosk_gramatyka_test.py --oov     # słowa spoza słownika modelu
+#   python3 pliki/glos/vosk_parser_ref.py --test        # 100 komend z lista_komend.txt
 # Historia decyzji i uzasadnienia - w komentarzach na końcu pliku.
 
 context:
@@ -38,7 +38,7 @@ context:
     # PRZED switchem w prettyPrintInference - do logiki pasiecznej nie trafiają.
     # W czuwaniu recognizer dostaje TYLKO te dwie frazy (setGrammar), więc
     # zwykła rozmowa nie ma jak otworzyć sesji.
-    # Wszystkie słowa sprawdzone w słowniku modelu (pliki/vosk_slownik_pl.txt).
+    # Wszystkie słowa sprawdzone w słowniku modelu (pliki/glos/vosk_slownik_pl.txt).
     voiceStart:
       - hej maja [start,zaczynamy,startujemy]
     voiceStop:
@@ -50,7 +50,7 @@ context:
     # Intent przechwytuje voice_vosk_screen.dart PO bramce pewności (inaczej niż
     # voiceStart/voiceStop, które ją omijają): pomyłkowe wejście w dyktowanie
     # zabiera mikrofon na kilkadziesiąt sekund i kończy się wpisem w bazie.
-    # Wszystkie słowa sprawdzone w słowniku modelu (pliki/vosk_slownik_pl.txt).
+    # Wszystkie słowa sprawdzone w słowniku modelu (pliki/glos/vosk_slownik_pl.txt).
     #
     # DWA UJŚCIA, DWA INTENTY. Nazwa komendy mówi wprost, gdzie tekst wyląduje -
     # tak samo jak przy wybieraniu ręcznym ("notatka do przeglądu" w oknie ramek
@@ -88,7 +88,7 @@ context:
     # i "wpis" mówi się wymiennie, a przy wymaganym zawołaniu ta druga forma nic
     # nie osłabia.
     # Cena: jedno przekręcone słowo = brak dopasowania i trzeba powtórzyć.
-    # Wszystkie słowa sprawdzone w słowniku modelu (pliki/vosk_slownik_pl.txt).
+    # Wszystkie słowa sprawdzone w słowniku modelu (pliki/glos/vosk_slownik_pl.txt).
     voiceUndo:
       - hej maja cofnij ostatni zapis
       - hej maja cofnij ostatni wpis
@@ -98,10 +98,10 @@ context:
     # Nic nie zapisuje, więc "hej maja" jest opcjonalne.
     # ALIAS: "skanuj" NIE MA w słowniku modelu - jest "skanuje", który Vosk
     # dopasowuje do wypowiedzianego "skanuj". Pomoc pokazuje "skanuj".
-    # Wszystkie słowa sprawdzone w słowniku modelu (pliki/vosk_slownik_pl.txt).
+    # Wszystkie słowa sprawdzone w słowniku modelu (pliki/glos/vosk_slownik_pl.txt).
     voiceNfc:
       - (hej maja) [czytaj,odczytaj,skanuje] tag
-    # --- kod QR ula (15.10.2026, pliki/plan_kody_qr.md etap 3) ------------------
+    # --- kod QR ula (15.10.2026, pliki/plany/plan_kody_qr.md etap 3) ------------------
     # Otwiera skaner aparatem nad ekranem głosu; odczytany kod otwiera pasiekę i ul
     # jak tag NFC. Nic nie zapisuje. "kod" jest w słowniku modelu, "skanuj" przez
     # alias "skanuje" (jak przy tagu).
@@ -111,7 +111,7 @@ context:
     # Podgląd aparatu w ekranie głosu, tylko przy otwartym ulu; zdjęcie trafia
     # do zdjęć ula (tabela zdjecia) i nie podlega cofaniu. "zrób zdjęcie" przy
     # zamkniętym aparacie tylko go otwiera. Obsługa: voice_vosk_screen._komendaAparatu.
-    # Wszystkie słowa sprawdzone w słowniku modelu (pliki/vosk_slownik_pl.txt).
+    # Wszystkie słowa sprawdzone w słowniku modelu (pliki/glos/vosk_slownik_pl.txt).
     voiceCamera:
       - (hej maja) [otwórz,włącz] aparat
     voicePhoto:
@@ -123,7 +123,7 @@ context:
       - (hej maja) [zamknij,wyłącz] skaner
     # FILM (28.10.2026) na otwartym podglądzie aparatu, bez dźwięku (mikrofon zostaje
     # dla Vosk), max 30 s. "hej maja stop" kończy sesję, więc stop filmu ma własny
-    # czasownik. Słowa sprawdzone w pliki/vosk_slownik_pl.txt.
+    # czasownik. Słowa sprawdzone w pliki/glos/vosk_slownik_pl.txt.
     voiceVideo:
       - (hej maja) nagraj [film,filmik,wideo]
     voiceVideoStop:
@@ -132,7 +132,7 @@ context:
     # Przewija to, co się nie mieści: okno pomocy, podsumowanie pasieki, strefę
     # tekstów (voice_vosk_screen._przewinEkran). Nic nie zapisuje, więc "hej maja"
     # opcjonalne. Pełna fraza z "ekran" - same "w górę"/"w dół" Vosk myliłby
-    # z rozmową przy ulu. Słowa sprawdzone w pliki/vosk_slownik_pl.txt.
+    # z rozmową przy ulu. Słowa sprawdzone w pliki/glos/vosk_slownik_pl.txt.
     voiceScrollUp:
       - (hej maja) ekran w górę
     voiceScrollDown:
@@ -343,7 +343,7 @@ context:
       # "notatki pomóż mi" otwiera sekcję sesji, dyktowania i cofania - jedyne
       # polecenia, które NIE mają odpowiednika w pomocy z czasów Rhino, bo
       # powstały dopiero przy Vosku. Słowo "notatki" jest w słowniku modelu
-      # (pliki/vosk_slownik_pl.txt) i w gramatyce stoi już "notatka"/"notatkę"
+      # (pliki/glos/vosk_slownik_pl.txt) i w gramatyce stoi już "notatka"/"notatkę"
       # (voiceNote), więc nie wnosi nowego kontrastu do rozróżnienia.
       - notatki
       # "aparat pomóż mi" (29.10.2026) - sekcja aparatu i skanera (tag, kod QR,
@@ -443,7 +443,7 @@ context:
 
 # Zmiany 01.08.2026 (Claude) - po teście offline na nagraniach "nakrop" z pliki/*.wav
 # oraz sprawdzeniu CAŁEJ gramatyki wobec słownika modelu vosk-model-small-pl-0.22.
-# Narzędzie do powtórzenia testów: pliki/vosk_gramatyka_test.py
+# Narzędzie do powtórzenia testów: pliki/glos/vosk_gramatyka_test.py
 #
 # SKŁADNIA: wyrażenia zaczynające się od "[" MUSZĄ być w cudzysłowie - inaczej YAML
 #   czyta je jako listę i plik nie parsuje się w ogóle (tak było w oryginale pol1 (4).yml).
@@ -472,7 +472,7 @@ context:
 #
 # POTWIERDZONE NAGRANIEM 01.08.2026: "węża" (zamiast węza) i "pierzcha" (zamiast
 # pierzga) DZIAŁAJĄ - zostają w gramatyce, zapas "wosk"/"pyłek" niepotrzebny.
-#   Nagranie: pliki/vosk_0801-124040_domyslne_surowy_16k_bufdom_1x_gram_STRUM.wav
+#   Nagranie: pliki/glos/vosk_0801-124040_domyslne_surowy_16k_bufdom_1x_gram_STRUM.wav
 #   (60 s, 8x "węza X procent [z lewej / z obu stron]", 6x "pierzga X procent ...").
 #   Z gramatyką: 8/8 "węża" i 6/6 "pierzcha", pewność 1,00 (raz 0,87) - 14/14 trafień,
 #   liczebniki i strony też poprawne. Tryb wolny pokazuje, dlaczego alias jest
@@ -481,7 +481,7 @@ context:
 #   jak przy "nakrop" - alias ze słownika wygrywa z poprawną pisownią spoza słownika.
 #
 # Zmiany 01.08.2026 (Claude) - po zbudowaniu silnika-parsera i przejechaniu
-# przykładowych komend z pliki/lista_komend.txt (100 wypowiedzi):
+# przykładowych komend z pliki/glos/lista_komend.txt (100 wypowiedzi):
 # - setEquipment: "podłoga jest $quality" -> "podłoga (jest) $quality", bo
 #   "podłoga wyczyszczona" (bez "jest") to naturalna forma i była odrzucana.
 # - setHarvest przy miodzie: "(razy)" -> "(raz,razy)" - "zbiór miodu jeden RAZ
@@ -521,7 +521,7 @@ context:
 #   nie miał ani bigramu "dziesięć procent", ani "procent z prawej", czyli
 #   pominięcie tego słowa nie kosztowało go prawie nic. Dołożone: kawałek po
 #   $pv.Percent zaczyna się od słowa "procent" oraz pary "<liczebnik> procent".
-#   Zmierzone na pliki/vosk_0801-124040_...wav (14 wypowiedzi): tekst bez zmian,
+#   Zmierzone na pliki/glos/vosk_0801-124040_...wav (14 wypowiedzi): tekst bez zmian,
 #   pewność słowa "procent" 0,91 -> 1,00, gramatyka 3079 -> 3174 fraz (+3 %).
 #
 # POPRAWKI NANIESIONE 01.08.2026 (wyrażenia - przyimek jest tam zwykłym wypełnieniem):
@@ -545,7 +545,7 @@ context:
 #   Czyli tekst "przesuń prawo" musi dać slot isDone = "przesuń w prawo".
 #
 # AUDYT 04.08.2026 — WARTOŚCI SLOTÓW KONTRA app_pl.arb
-#   Porównanie tego pliku z gramatyką Rhino (pliki/gramatyka_rhino/pol1.yml) pokazało
+#   Porównanie tego pliku z gramatyką Rhino (pliki/glos/gramatyka_rhino/pol1.yml) pokazało
 #   9 slotów, w których wartości dostały ładniejszą/poprawniejszą formę. Problem: te
 #   same pola zapisuje też ręczna edycja (infos_edit_screen) wartościami z ARB, a na
 #   nich stoją ikony ula, raporty i historia matki - porównywane ZNAK W ZNAK. Rozjazd
@@ -556,7 +556,7 @@ context:
 #
 #   NAPRAWIONE PRZELICZENIEM w voice_vosk_screen.dart, metoda _ujednolicWartosciSlotow()
 #   - nie tutaj, bo formy z tego pliku są tym, co człowiek naprawdę mówi przy ulu, i są
-#   w słowniku modelu (pliki/vosk_slownik_pl.txt). Wyjątek merytoryczny: "w kłębie"
+#   w słowniku modelu (pliki/glos/vosk_slownik_pl.txt). Wyjątek merytoryczny: "w kłębie"
 #   NIE MOŻE wrócić do gramatyki, bo słowa "kłębie" w słowniku modelu nie ma - stąd
 #   "zawiązała kłąb" i przeliczenie na kanoniczne "w kłębie".
 #
@@ -570,7 +570,7 @@ context:
 #     kropkę, nie do odróżnienia od matki czarnej); frames_screen miał go już.
 #   queenMark: "ma inny znak" - zgodne znak w znak z app_pl.arb (markedOther),
 #     obsługiwane w voice_vosk_screen (~6172), hives_screen i queen_helpers.
-#   Oba słowa sprawdzone w pliki/vosk_slownik_pl.txt ("inna", "inny" - są).
+#   Oba słowa sprawdzone w pliki/glos/vosk_slownik_pl.txt ("inna", "inny" - są).
 #   Listy słów w vosk_poc_screen.dart zsynchronizowane ("inna" do _commandWords
 #   i do _anchorWords - kolor matki może otwierać komendę).
 #

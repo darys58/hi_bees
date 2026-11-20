@@ -1,4 +1,4 @@
-// Format kodu QR ula (lib/helpers/qr_helper.dart, plan pliki/plan_kody_qr.md).
+// Format kodu QR ula (lib/helpers/qr_helper.dart, plan pliki/plany/plan_kody_qr.md).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:heymaya/helpers/qr_helper.dart';

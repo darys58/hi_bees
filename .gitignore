@@ -56,9 +56,9 @@ app.*.map.json
 
 # Materiał testowy i dane odtwarzalne z modelu (nie do gita):
 # nagrania kontrolne z POC oraz pełny słownik modelu (2,6 MB) — ten drugi
-# odtwarza `python3 pliki/vosk_slownik_dump.py <katalog_modelu> <plik_wy>`.
-/pliki/*.wav
-/pliki/vosk_slownik_pl.txt
+# odtwarza `python3 pliki/glos/vosk_slownik_dump.py <katalog_modelu> <plik_wy>`.
+/pliki/glos/*.wav
+/pliki/glos/vosk_slownik_pl.txt
 
 # Dowiązania wtyczek generowane przez `flutter pub get`
 /linux/flutter/ephemeral/
@@ -67,7 +67,7 @@ app.*.map.json
 /android/build/
 
 # Paczki robocze z rund testowych sygnału — kopie kodu, nie do gita
-/pliki/runda5_sygnal/
+/pliki/glos/runda5_sygnal/
 
 # ==========================================================================
 # pliki/heymaya — fork androidowy (osobna apka, pakiet `heymaya`).

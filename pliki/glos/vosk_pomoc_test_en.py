@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Czy ANGIELSKIE okna pomocy uczą fraz, które gramatyka NAPRAWDĘ rozpoznaje?
 #
-# Bliźniak pliki/vosk_pomoc_test.py (polski), ta sama logika i ten sam powód
+# Bliźniak pliki/glos/vosk_pomoc_test.py (polski), ta sama logika i ten sam powód
 # istnienia - patrz nagłówek tamtego pliku. Tutaj źródłem jest
 # assets/grammar/eng_vosk.yml + angielskie wartości z lib/l10n/app_en.arb.
 #
@@ -25,8 +25,8 @@
 #   6. zwykłe literówki - "seald", "site" zamiast "side".
 #
 # Użycie:
-#   python3 pliki/vosk_pomoc_test_en.py        # podsumowanie
-#   python3 pliki/vosk_pomoc_test_en.py -v     # z rozpoznanym intentem
+#   python3 pliki/glos/vosk_pomoc_test_en.py        # podsumowanie
+#   python3 pliki/glos/vosk_pomoc_test_en.py -v     # z rozpoznanym intentem
 
 import os
 import sys
@@ -36,7 +36,7 @@ sys.path.insert(0, HERE)
 
 from vosk_parser_ref import SilnikGramatyki  # noqa: E402
 
-YML_EN = os.path.join(os.path.dirname(HERE), 'assets', 'grammar', 'eng_vosk.yml')
+YML_EN = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'assets', 'grammar', 'eng_vosk.yml')
 
 # --- frazy, których uczy pomoc (kolejność jak sekcje w voice_help_dialogs.dart)
 # Liczby zapisane SŁOWAMI, bo tak zwraca je Vosk - pomoc pokazuje cyfry
@@ -283,7 +283,7 @@ NIEAKTUALNE = [
     # grid/grate. Powód: to słowo JEST w gramatyce (alternatywa
     # [excluder,grid,grate]), więc parser je rozpozna - brakuje go dopiero
     # w SŁOWNIKU MODELU Vosk, czyli warstwę niżej, której ten test nie widzi.
-    # Sprawdza to osobna kontrola OOV wobec pliki/vosk_slownik_eng.txt
+    # Sprawdza to osobna kontrola OOV wobec pliki/glos/vosk_slownik_eng.txt
     # (polecenie w nagłówku assets/grammar/eng_vosk.yml).
     ('activated spoza slotu $state', 'bee pollen trap is activated'),
     ('eliminated spoza slotu $state', 'bee pollen trap is eliminated'),

@@ -4,7 +4,7 @@
 # Po co osobna implementacja w Pythonie, skoro docelowy kod jest w Darcie?
 # W kontenerze NIE MA Dart/Flutter SDK - nie da się uruchomić ani przetestować
 # kodu Darta. Ta wersja jest 1:1 tym samym algorytmem, więc pozwala:
-#   * przetestować logikę na 121 komendach z pliki/lista_komend.txt,
+#   * przetestować logikę na 121 komendach z pliki/glos/lista_komend.txt,
 #   * znaleźć dziury w gramatyce PRZED napisaniem Darta,
 #   * służyć jako wzorzec przy zmianach (zmieniasz tu -> zmieniasz w Darcie).
 # Odpowiednik w Darcie: lib/helpers/vosk_grammar.dart
@@ -27,7 +27,7 @@
 #                             słowo "sto", a kod sam mapuje je na 100 w ~1588)
 #
 # Użycie:
-#   python3 vosk_parser_ref.py --test              # cały pliki/lista_komend.txt
+#   python3 vosk_parser_ref.py --test              # cały pliki/glos/lista_komend.txt
 #   python3 vosk_parser_ref.py "pokarm dwadzieścia procent z lewej"
 #   python3 vosk_parser_ref.py --frazy | head      # gramatyka frazowa dla Vosk
 
@@ -39,7 +39,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 # JEDNO źródło prawdy: gramatyka jest assetem aplikacji (pubspec -> assets/),
 # a nie kopią w pliki/. Bez tego kopie zaczęłyby się rozjeżdżać.
-YML = os.path.join(os.path.dirname(HERE), 'assets', 'grammar', 'pol_vosk.yml')
+YML = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'assets', 'grammar', 'pol_vosk.yml')
 
 # Przyimki, które Vosk gubi. "z" ZMIERZONE (14/14 wypowiedzi w nagraniu
 # vosk_0801-124040_...wav: "pięćdziesiąt procent lewej" zamiast "z lewej").
@@ -819,7 +819,7 @@ def cyfry_na_slowa(tekst):
 
 
 def wczytaj_komendy(path=None):
-    """pliki/lista_komend.txt -> lista (oczekiwany_intent, komenda)."""
+    """pliki/glos/lista_komend.txt -> lista (oczekiwany_intent, komenda)."""
     path = path or os.path.join(HERE, 'lista_komend.txt')
     out, intent = [], None
     for surowa in open(path, encoding='utf-8'):

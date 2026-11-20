@@ -23,7 +23,7 @@
 #   wywołania (w tym cała reszta apki) działają bez zmian.
 #
 # ŹRÓDŁA:
-#   - pliki/gramatyka_rhino/eng1.yml - szkic angielski SPRZED migracji na Vosk,
+#   - pliki/glos/gramatyka_rhino/eng1.yml - szkic angielski SPRZED migracji na Vosk,
 #     w składni silnika Rhino/Picovoice. Ta sama składnia zadziałała tu prawie
 #     bez zmian (patrz nagłówek pol_vosk.yml: "Składnia odziedziczona po Rhino"),
 #     ALE plik pokrywa tylko 16 z 24 obecnych intencji (brakuje voiceStart,
@@ -40,9 +40,9 @@
 #     NIE jako potwierdzony fakt.
 #
 # SŁOWNIK: każde literalne słowo tego pliku sprawdzone 03.09.2026 wobec
-#   pliki/vosk_slownik_eng.txt (152 211 słów, zrzucone z modelu
+#   pliki/glos/vosk_slownik_eng.txt (152 211 słów, zrzucone z modelu
 #   vosk-model-small-en-us-0.15 tym samym narzędziem co dla polskiego -
-#   pliki/vosk_slownik_dump.py). JEDNO słowo z eng1.yml nie istniało w
+#   pliki/glos/vosk_slownik_dump.py). JEDNO słowo z eng1.yml nie istniało w
 #   słowniku - "excluder" (kratka odgrodowa) - i tutaj wszędzie zastąpione
 #   wymaganą alternatywą [excluder,grid,grate]: samo "excluder" zostaje jako
 #   PIERWSZA, najbardziej oczywista opcja (Vosk go po cichu pominie przy
@@ -59,11 +59,11 @@
 #       l=re.sub(r'#.*','',l)
 #       l=re.sub(r'\$[A-Za-z0-9_.]+(:[A-Za-z0-9_]+)?',' ',l)
 #       words.update(w.lower() for w in re.findall(r\"[a-zA-Z']+\", l))
-#   dic=set(w.strip().lower() for w in open('pliki/vosk_slownik_eng.txt', encoding='utf8'))
+#   dic=set(w.strip().lower() for w in open('pliki/glos/vosk_slownik_eng.txt', encoding='utf8'))
 #   print(sorted(w for w in words if w not in dic and w not in
 #       {'context','expressions','slots','macros'}))
 #   "
-#   (docelowo: dopisać obsługę --lang en do pliki/vosk_gramatyka_test.py, na razie
+#   (docelowo: dopisać obsługę --lang en do pliki/glos/vosk_gramatyka_test.py, na razie
 #   ten plik nie jest sparametryzowany i sprawdza tylko pol_vosk.yml/vosk_slownik_pl.txt)
 #
 # Składnia (ta sama co pol_vosk.yml, odziedziczona po Rhino):
@@ -125,7 +125,7 @@ context:
     # iOS: opens the system reader sheet; a read tag opens the apiary and hive
     # (voice_vosk_screen._otworzUlZTagu). Android reads tags without a command.
     # Saves nothing, so "hey maya" is optional.
-    # All words checked in pliki/vosk_slownik_eng.txt.
+    # All words checked in pliki/glos/vosk_slownik_eng.txt.
     voiceNfc:
       - (hey maya) [read,scan] tag
     # Hive QR code (15.10.2026): opens the camera scanner over the voice screen;
@@ -136,7 +136,7 @@ context:
     # In-screen camera preview, only with a hive open; the photo goes to the
     # hive photos (table zdjecia), no undo. "take photo" with the camera closed
     # only opens it. Handler: voice_vosk_screen._komendaAparatu.
-    # All words checked in pliki/vosk_slownik_eng.txt.
+    # All words checked in pliki/glos/vosk_slownik_eng.txt.
     voiceCamera:
       - (hey maya) open camera
     voicePhoto:
@@ -147,7 +147,7 @@ context:
       # QR code scanner (15.10.2026) - the same command closes preview and scanner
       - (hey maya) close scanner
     # VIDEO (28.10.2026) on the open camera preview, no sound (the microphone stays
-    # with Vosk), max 30 s. Words checked in pliki/vosk_slownik_eng.txt.
+    # with Vosk), max 30 s. Words checked in pliki/glos/vosk_slownik_eng.txt.
     voiceVideo:
       - (hey maya) record [video,film]
     voiceVideoStop:
@@ -155,7 +155,7 @@ context:
     # --- screen scrolling (04.11.2026) ----------------------------------------
     # Scrolls what does not fit: help window, apiary summary, text zone
     # (voice_vosk_screen._przewinEkran). Saves nothing, "hey maya" optional.
-    # Words checked in pliki/vosk_slownik_eng.txt.
+    # Words checked in pliki/glos/vosk_slownik_eng.txt.
     voiceScrollUp:
       - (hey maya) screen up
     voiceScrollDown:
@@ -260,7 +260,7 @@ context:
       # Wariant z liczebnikiem PORZĄDKOWYM ("chemistry first dose") - naturalny
       # po angielsku i był w eng1.yml; zgubiony przy sprzątaniu setTreatment
       # w KROK 2, a pomoc dalej go pokazywała. Wykryte przez
-      # pliki/vosk_pomoc_test_en.py przy audycie 04.09.2026. Polska gramatyka
+      # pliki/glos/vosk_pomoc_test_en.py przy audycie 04.09.2026. Polska gramatyka
       # takiej formy NIE MA (liczba idzie na końcu) - stąd wiersz pomocy jest
       # od początku tylko dla en_US.
       - chemistry $pv.SingleDigitOrdinal:apivarol [portion, dose]
@@ -609,7 +609,7 @@ context:
 #   - pomoc "notes" (sesja/dyktowanie/cofanie) rozpoznawana, ale okno się nie
 #     otwiera - twardy strażnik na `pl_PL` w voice_help_dialogs.dart.
 #   - żadna SYSTEMATYCZNA weryfikacja na wielu nagraniach głosu (jak
-#     pliki/vosk_0801-..._STRUM.wav dla polskiego) - wybory typu "required vs
+#     pliki/glos/vosk_0801-..._STRUM.wav dla polskiego) - wybory typu "required vs
 #     optional" były PRZENIESIONE ze struktury polskiej jako punkt wyjścia;
 #     realne poprawki fonetyki/frazowania przychodzą teraz z testów na
 #     urządzeniu, pojedynczo, w miarę zgłoszeń.

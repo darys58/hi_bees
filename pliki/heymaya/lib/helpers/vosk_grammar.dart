@@ -25,7 +25,7 @@
 // PRZYIMKI, KTÓRE VOSK GUBI - patrz stałą [pomijalneSlowa] niżej.
 //
 // UWAGA PRZY ZMIANACH: bliźniacza implementacja referencyjna w Pythonie stoi w
-// pliki/vosk_parser_ref.py i jest przetestowana na pliki/lista_komend.txt
+// pliki/glos/vosk_parser_ref.py i jest przetestowana na pliki/glos/lista_komend.txt
 // (w kontenerze nie ma Dart SDK, więc logikę walidowano tam). Zmieniasz tu ->
 // zmień tam, i odwrotnie. Testy jednostkowe: test/vosk_grammar_test.dart.
 
@@ -74,7 +74,7 @@ class VoskTrafienie {
 
 /// Słowa wzorca, które wolno pominąć, jeśli nie ma ich w tekście z Vosk.
 ///
-/// "z" jest ZMIERZONE: w nagraniu pliki/vosk_0801-124040_...wav Vosk ani razu
+/// "z" jest ZMIERZONE: w nagraniu pliki/glos/vosk_0801-124040_...wav Vosk ani razu
 /// (14/14 wypowiedzi) nie zwrócił "z" - wychodziło "pięćdziesiąt procent lewej"
 /// zamiast "z lewej", choć "z" jest i w słowniku modelu, i w gramatyce. Powód:
 /// jedna niezgłoskotwórcza spółgłoska wtapia się w następne słowo.
@@ -282,7 +282,7 @@ const _pakietLiczbPl = _PakietLiczb(
 );
 
 // Sprawdzone 03.09.2026 wobec słownika modelu vosk-model-small-en-us-0.15
-// (pliki/vosk_slownik_eng.txt) - wszystkie słowa poniżej tam są.
+// (pliki/glos/vosk_slownik_eng.txt) - wszystkie słowa poniżej tam są.
 const _pakietLiczbEn = _PakietLiczb(
   jednostki: {
     'zero': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5,
@@ -898,7 +898,7 @@ class VoskGrammar {
         // jednowyrazowa fraza - model języka nie miał żadnego bigramu
         // wiążącego je z dalszym ciągiem komendy, więc pominięcie go
         // kosztowało prawie nic. Dla polskiego zmierzone na
-        // pliki/vosk_0801-124040_...wav: pewność słowa "procent" rośnie
+        // pliki/glos/vosk_0801-124040_...wav: pewność słowa "procent" rośnie
         // z 0,91 do 1,00, tekst bez zmian; dla angielskiego NIEZMIERZONE.
         biezacy = e.typ == 'Percent'
             ? <_Element>[_Slowo(_liczby.procentKotwica)]
@@ -952,7 +952,7 @@ class VoskGrammar {
 // Świadomie własny, a nie pakiet yaml: to jedyne miejsce, gdzie potrzebujemy
 // YAML-a, plik jest pod naszą kontrolą, a nowa zależność w pubspec to koszt
 // przy każdym pod install. Zgodność z prawdziwym YAML-em jest sprawdzana w
-// pliki/vosk_parser_ref.py --yamlcheck (tam pyyaml jest dostępny).
+// pliki/glos/vosk_parser_ref.py --yamlcheck (tam pyyaml jest dostępny).
 
 class _CzytnikYml {
   _CzytnikYml(this.zrodlo);

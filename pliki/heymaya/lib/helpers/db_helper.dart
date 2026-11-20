@@ -107,7 +107,7 @@ class DBHelper {
       'pasiekaNr INTEGER, ulNr INTEGER, zrodlo TEXT, powiazanieId TEXT, sciezka TEXT, '
       'sekundy INTEGER, bajty INTEGER, tekst TEXT, uwagi TEXT, arch INTEGER)';
 
-  //KOLEJKA USUNIĘĆ do chmury (16.10.2026, pliki/plan_synchronizacja_usuniec.md).
+  //KOLEJKA USUNIĘĆ do chmury (16.10.2026, pliki/plany/plan_synchronizacja_usuniec.md).
   //Każde usunięcie wiersza z tabel wysyłanych do chmury (ramka, info, zbiory, sprzedaz, zakupy,
   //notatki, matki, zdjecia) zapisuje tu jego id - bez względu na arch, bo arch = 0 znaczy
   //"jest zmiana do wysłania", a nie "nigdy nie wysłany". Kolejka idzie do cbt_hi_usuniete.php

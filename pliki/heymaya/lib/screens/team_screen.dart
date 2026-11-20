@@ -26,7 +26,7 @@ import 'voice_subscription_screen.dart'; //wspólna subskrypcja: głos + praca z
 //do 8 części bazy, zmienia je i odwołuje. Pracownik: przyjmuje / odrzuca zaproszenia, przełącza się
 //między własną bazą a bazami właścicieli (osobne pliki SQLite), rezygnuje.
 //Serwer: cbt_hi_zespol.php (tylko z tokenem urządzenia) - on pilnuje praw; ten ekran tylko je pokazuje.
-//Specyfikacja: pliki/plan_praca_zespolowa.md.
+//Specyfikacja: pliki/plany/plan_praca_zespolowa.md.
 class TeamScreen extends StatefulWidget {
   static const routeName = '/screen-team';
   const TeamScreen({super.key});

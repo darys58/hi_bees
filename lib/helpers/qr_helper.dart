@@ -1,4 +1,4 @@
-// Kody QR na ulach (plan: pliki/plan_kody_qr.md, wariant A, 15.10.2026).
+// Kody QR na ulach (plan: pliki/plany/plan_kody_qr.md, wariant A, 15.10.2026).
 //
 // W kodzie jest numer pasieki i ula oraz prefiks konta - bez przypisywania jak
 // przy tagu NFC i bez zmian w bazie. Prefiks (4 znaki, globals.prefiksTabel -

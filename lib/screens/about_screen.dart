@@ -176,7 +176,7 @@ class AboutScreen extends StatelessWidget {
                   child: ListTile(
                     //leading: Icon(Icons.settings),
                     //od 02.10.2026 "Sterowanie głosem do: <be_do>" zamiast "Subskrypcja do: bez ograniczeń"
-                    //(płatne sterowanie głosem - pliki/plan_subskrypcja_glos.md); be_do dociera przez _synchronizujKonto
+                    //(płatne sterowanie głosem - pliki/plany/plan_subskrypcja_glos.md); be_do dociera przez _synchronizujKonto
                     title: Text(AppLocalizations.of(context)!.subscryptionTo +
                         (Subskrypcja.dataDo(mem[0].ddo).startsWith('9999') //zakup bezterminowy
                             ? AppLocalizations.of(context)!.subLifetime

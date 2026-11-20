@@ -9,7 +9,7 @@ import '../globals.dart' as globals;
 import 'db_helper.dart';
 
 //Płatne sterowanie głosem - roczna subskrypcja ze sklepu (App Store / Google Play) przez RevenueCat,
-//08.10.2026 (etap 4 planu pliki/plan_subskrypcja_glos.md).
+//08.10.2026 (etap 4 planu pliki/plany/plan_subskrypcja_glos.md).
 //
 //Dostęp do głosu (plan pkt 2.2): data `memory.ddo` (okres bezpłatny ALBO - od 08.10.2026 - późniejsza
 //z okresu bezpłatnego i opłaconej subskrypcji, bo serwer tak liczy be_do przy synchronizacji konta)

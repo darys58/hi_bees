@@ -13,7 +13,7 @@ import '../helpers/qr_helper.dart';
 import '../models/apiarys.dart';
 import '../models/memory.dart';
 
-/// Wydruk kodów QR uli (etap 1 planu pliki/plan_kody_qr.md, 15.10.2026).
+/// Wydruk kodów QR uli (etap 1 planu pliki/plany/plan_kody_qr.md, 15.10.2026).
 /// Naklejki 6×6 cm, 3 kolumny × 4 wiersze na arkuszu A4, z liniami cięcia.
 /// Wejście: ustawienia "Obsługa NFC i QR".
 class QrCodesPrintScreen extends StatefulWidget {

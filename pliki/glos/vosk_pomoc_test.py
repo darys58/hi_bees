@@ -22,8 +22,8 @@
 # To NIE są błędy pomocy - nie "poprawiać" jej do postaci z pliku YML.
 #
 # Użycie:
-#   python3 pliki/vosk_pomoc_test.py        # podsumowanie
-#   python3 pliki/vosk_pomoc_test.py -v     # z rozpoznanym wyrażeniem dla każdej frazy
+#   python3 pliki/glos/vosk_pomoc_test.py        # podsumowanie
+#   python3 pliki/glos/vosk_pomoc_test.py -v     # z rozpoznanym wyrażeniem dla każdej frazy
 
 import os
 import sys

@@ -15,7 +15,7 @@
 // z assets/grammar/pol_vosk.yml - inaczej pomoc uczy komend, których silnik nie
 // rozpozna. Po zmianie gramatyki trzeba przejść ten plik i pliki ARB, a potem
 // uruchomić (w kontenerze, bez telefonu):
-//     python3 pliki/vosk_pomoc_test.py
+//     python3 pliki/glos/vosk_pomoc_test.py
 // Skrypt przepuszcza przez parser każdą frazę, której uczy pomoc, i sprawdza
 // dodatkowo, że stare, błędne formy nadal NIE są rozpoznawane.
 // UWAGA na aliasy fonetyczne: "nakrop"/"węza"/"pierzga"/"trut" to formy, które
@@ -126,7 +126,7 @@ List<TextSpan> _sekcjaSesja(BuildContext context) {
 
 //Angielski odpowiednik _sekcjaSesja. Każda fraza pochodzi WPROST
 //z assets/grammar/eng_vosk.yml (intencje voiceStart, voiceStop, voiceNote,
-//voiceNoteInspection, voiceNotepad, voiceUndo) - pilnuje tego pliki/vosk_pomoc_test_en.py.
+//voiceNoteInspection, voiceNotepad, voiceUndo) - pilnuje tego pliki/glos/vosk_pomoc_test_en.py.
 List<TextSpan> _sekcjaSesjaEn() {
   return [
     TextSpan(

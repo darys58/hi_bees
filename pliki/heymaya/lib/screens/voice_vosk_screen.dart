@@ -404,7 +404,7 @@ class _VoiceVoskScreenState extends State<VoiceVoskScreen>
     }));
   }
 
-  //KOD QR ULA W STEROWANIU GŁOSEM (15.10.2026, pliki/plan_kody_qr.md etap 3).
+  //KOD QR ULA W STEROWANIU GŁOSEM (15.10.2026, pliki/plany/plan_kody_qr.md etap 3).
   //Komenda voiceQr ("czytaj kod") otwiera skaner jako nakładkę na ekran głosu (jak
   //podgląd aparatu - nasłuch Vosk działa dalej, komunikaty Mai widać na pasku stanu).
   //Odczytany kod = otwarcie pasieki i ula jak z tagu NFC; zły kod - komunikat
@@ -3150,7 +3150,7 @@ class _VoiceVoskScreenState extends State<VoiceVoskScreen>
   //
   //Dlatego wartości sprowadzamy do postaci kanonicznej JEDEN RAZ, tutaj, zanim
   //cokolwiek je zobaczy. Gramatyka zostaje przy formach, które naprawdę padają
-  //przy ulu i są w słowniku modelu (pliki/vosk_slownik_pl.txt).
+  //przy ulu i są w słowniku modelu (pliki/glos/vosk_slownik_pl.txt).
   //
   //DOPISUJĄC WARTOŚĆ DO SLOTU w pol_vosk.yml/eng_vosk.yml sprawdź, czy taki
   //string jest w app_pl.arb/app_en.arb. Jeśli nie ma - dopisz przeliczenie

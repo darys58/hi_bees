@@ -15,11 +15,11 @@ Dwie części:
    Mail trzeba wysłać **co najmniej 14 dni przed tą datą**. Dopóki zostaje `[[DATA]]`, serwer zablokuje wysyłkę.
 2. Wygeneruj pliki HTML:
    ```bash
-   cd pliki/mailing_2027
+   cd pliki/mailing/mailing_2027
    python3 generuj_maile.py
    ```
    Skrypt nadpisze `mail_pl.html`, `mail_en.html` i `mail_de.html`. Teksty poprawiasz zawsze w `.py`, nigdy w plikach HTML.
-   Logo w nagłówku to `logo.png` (kopia `pliki/logo_HeyMaya_e9af2d_www.png`), dołączane do maila jako załącznik osadzony. W podglądzie pliku HTML w przeglądarce go nie widać, w mailu testowym tak.
+   Logo w nagłówku to `logo.png` (kopia `pliki/strona_www/logo_HeyMaya_e9af2d_www.png`), dołączane do maila jako załącznik osadzony. W podglądzie pliku HTML w przeglądarce go nie widać, w mailu testowym tak.
 3. Temat maila ustawiasz **w dwóch miejscach**: `temat` w `generuj_maile.py` (tylko komentarz w HTML) i `$tematy` w `cbt_hi_mailing.php` (ten faktycznie wysyłany).
 
 ## 2. Konfiguracja skryptu PHP (lokalnie, przed wgraniem)

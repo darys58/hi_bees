@@ -1213,7 +1213,7 @@ class _ApiarysScreenState extends State<ApiarysScreen>
   //z tej samej odpowiedzi co sprawdzenie wersji.
   //Dotąd memory odświeżała się tylko w wyslijKod (aktywacja / zmiana wersji),
   //więc zmiana na serwerze nie docierała do telefonu aż do aktualizacji apki.
-  //Potrzebne do płatnego sterowania głosem (pliki/plan_subskrypcja_glos.md, pkt 2.4):
+  //Potrzebne do płatnego sterowania głosem (pliki/plany/plan_subskrypcja_glos.md, pkt 2.4):
   //  be_key = 'bez_klucza' - ręczna blokada głosu dla konta,
   //  be_do  - data końca bezpłatnego okresu sterowania głosem.
   Future<void> _synchronizujKonto(Map<String, dynamic> odp, String kod) async {

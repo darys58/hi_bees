@@ -25,7 +25,7 @@ Future<Object> sprawdzKodQrUla(BuildContext context, String tresc) async {
   return Map<String, dynamic>.from(ul.first);
 }
 
-/// Skaner kodu QR ula (etap 2 planu pliki/plan_kody_qr.md, 15.10.2026).
+/// Skaner kodu QR ula (etap 2 planu pliki/plany/plan_kody_qr.md, 15.10.2026).
 /// Po odczycie poprawnego kodu zamyka się i ZWRACA wiersz ula z tabeli "ule"
 /// (jak NFC: pasiekaNr, ulNr, h2) - otwiera go wołający przez NfcHelper.otworzUl,
 /// tą samą ścieżką co tag NFC. Kod obcy / z innego konta / ul nieistniejący /

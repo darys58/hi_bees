@@ -67,7 +67,7 @@ void main() {
       // 190 = + record, video, film, finish, end, recording (28.10.2026, vosk_parser_ref.py).
       expect(silnik.slowa().length, 190,
           reason: 'zmienił się zbiór słów - sprawdź OOV wobec '
-              'pliki/vosk_slownik_eng.txt');
+              'pliki/glos/vosk_slownik_eng.txt');
       expect(silnik.liczebniki(), contains('twenty'));
       expect(silnik.liczebniki(), contains('percent'));
       expect(silnik.liczebniki(), contains('hundred'),

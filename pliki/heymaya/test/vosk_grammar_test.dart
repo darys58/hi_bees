@@ -3,9 +3,9 @@
 // Uruchomienie:  flutter test test/vosk_grammar_test.dart
 //
 // Oczekiwane wartości NIE są wymyślone - pochodzą z referencyjnej
-// implementacji w Pythonie (pliki/vosk_parser_ref.py), przetestowanej na
-// pliki/lista_komend.txt i na realnym nagraniu z iPhone'a przez
-// pliki/vosk_e2e_test.py. Jeśli test tutaj padnie, a referencja przechodzi,
+// implementacji w Pythonie (pliki/glos/vosk_parser_ref.py), przetestowanej na
+// pliki/glos/lista_komend.txt i na realnym nagraniu z iPhone'a przez
+// pliki/glos/vosk_e2e_test.py. Jeśli test tutaj padnie, a referencja przechodzi,
 // to znaczy, że port na Darta się rozjechał.
 //
 // Gramatykę czytamy z pliku, nie z rootBundle - testy jednostkowe działają
@@ -52,12 +52,12 @@ void main() {
 
     test('brak słów spoza gramatyki i komplet liczebników', () {
       // Liczba słów literalnych zweryfikowana wobec słownika modelu
-      // (pliki/vosk_gramatyka_test.py --oov: zero OOV). Po zmianie .yml
+      // (pliki/glos/vosk_gramatyka_test.py --oov: zero OOV). Po zmianie .yml
       // uruchom --oov i podbij tę liczbę, jeśli zmiana była zamierzona.
       //
       // 227 = 224 (stan z d32e111, kiedy pisano ten test) + 3. Delty NIE dało się
       // policzyć Dartem (brak SDK w kontenerze), więc liczone referencją
-      // pliki/vosk_parser_ref.py --slowa: 265 -> 268. Składa się na to komenda
+      // pliki/glos/vosk_parser_ref.py --slowa: 265 -> 268. Składa się na to komenda
       // "ustaw ule od X do Y" i usunięcie "załóż"/"zabierz" z $state (commit
       // 395c0f3, który tej liczby nie podbił) oraz usunięcie "zła" z
       // $queenQuality (opcję zastąpiło "do wymiany"). POTWIERDZONE pomiarem
@@ -65,11 +65,11 @@ void main() {
       //
       // 228 = 227 + "notatki" (11.08.2026): nowa wartość slotu $helpMe, przez
       // którą "notatki pomóż mi" otwiera sekcję sesji/dyktowania/cofania.
-      // Zero OOV potwierdzone: pliki/vosk_gramatyka_test.py --oov.
+      // Zero OOV potwierdzone: pliki/glos/vosk_gramatyka_test.py --oov.
       //
       // 239 (15.10.2026, ZMIERZONE flutter test, zgodne z vosk_parser_ref.py):
       // 238 po commitach NFC (246c99e), aparat i zdjęcie (e5e58cc), notatka do przeglądu jako osobna intencja voiceNoteInspection (da0fd63) + "chora" w $colonyState.
-      // Zero OOV: pliki/vosk_gramatyka_test.py.
+      // Zero OOV: pliki/glos/vosk_gramatyka_test.py.
       //
       // 241 = 239 + "struty" i "wiała" (15.10.2026, alias "strutowiała" spoza
       // słownika modelu; vosk_parser_ref.py, zero OOV).
@@ -242,7 +242,7 @@ void main() {
       // Zawężenie nie może uszkodzić pełnej gramatyki.
       //
       // 3343 = liczba ZMIERZONA (flutter test, 06.08.2026) i zgodna co do
-      // sztuki z referencją pliki/vosk_parser_ref.py --frazy. Wcześniejsza
+      // sztuki z referencją pliki/glos/vosk_parser_ref.py --frazy. Wcześniejsza
       // wartość 3248 była SZACUNKIEM z kontenera bez Dart SDK: przyjęto tam,
       // że port liczy o kilkadziesiąt fraz mniej niż referencja i że wspólna
       // jest sama delta. Pomiar to obalił - port i referencja dają dziś tę samą

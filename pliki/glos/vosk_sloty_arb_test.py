@@ -22,8 +22,8 @@
 #   (albo być jawnie dopuszczonym literałem - patrz LITERALY).
 #
 # Użycie:
-#   python3 pliki/vosk_sloty_arb_test.py        # podsumowanie
-#   python3 pliki/vosk_sloty_arb_test.py -v     # z każdą wartością
+#   python3 pliki/glos/vosk_sloty_arb_test.py        # podsumowanie
+#   python3 pliki/glos/vosk_sloty_arb_test.py -v     # z każdą wartością
 
 import json
 import os
@@ -31,7 +31,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 
 from vosk_parser_ref import SilnikGramatyki  # noqa: E402
