@@ -2121,7 +2121,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get nfcTagReadError4 => 'NFC-Tag Lesefehler 4';
 
   @override
-  String get calculator => 'Rechneren';
+  String get calculator => 'Rechner';
 
   @override
   String get sugarSyrup32 => 'Zuckersirup 3:2';
