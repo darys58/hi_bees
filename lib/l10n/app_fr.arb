@@ -890,7 +890,7 @@
     "oxalicAcid": "Acide oxalique",
     "oxalicSolutionLiters": "Solution en litres",
     "oxalicColonies": "Nombre de colonies",
-    "oxalicAcidRecipe": "Solution d'acide oxalique à 3,2 % pour la pulvérisation des abeilles.\nDose : environ 50 ml par colonie (5 ml par allée).",
+    "oxalicAcidRecipe": "Solution d'acide oxalique à 3,2 % pour le dégouttement sur les abeilles.\nDose : environ 50 ml par colonie (5 ml par ruelle d'abeilles).",
     "lacticAcidSolution": "Acide lactique 15%",
     "lacticAcid": "Acide lactique",
     "lacticSolutionLiters": "Solution 15% en litres",

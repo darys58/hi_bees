@@ -2610,7 +2610,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get oxalicAcidRecipe =>
-      'Solución de ácido oxálico al 3,2 % para rociar abejas.\nDosis: aproximadamente 50 ml por colonia (5 ml por callejón).';
+      'Solución de ácido oxálico al 3,2 % para goteo sobre las abejas.\nDosis: aproximadamente 50 ml por colonia (5 ml por calle de abejas).';
 
   @override
   String get lacticAcidSolution => 'Ácido láctico 15%';

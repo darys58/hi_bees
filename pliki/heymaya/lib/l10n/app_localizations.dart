@@ -5242,7 +5242,7 @@ abstract class AppLocalizations {
   /// No description provided for @oxalicAcidRecipe.
   ///
   /// In en, this message translates to:
-  /// **'3.2% oxalic acid solution for dousing bees.\nDose: approximately 50 ml per colony (5 ml per bee alley).'**
+  /// **'3.2% oxalic acid solution for dribbling on bees.\nDose: approximately 50 ml per colony (5 ml per seam of bees).'**
   String get oxalicAcidRecipe;
 
   /// No description provided for @lacticAcidSolution.

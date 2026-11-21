@@ -2613,7 +2613,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get oxalicAcidRecipe =>
-      'Soluzione di acido ossalico al 3,2% per la nebulizzazione delle api.\nDose: circa 50 ml per colonia (5 ml per alveare).';
+      'Soluzione di acido ossalico al 3,2% per il gocciolamento sulle api.\nDose: circa 50 ml per colonia (5 ml per interfavo).';
 
   @override
   String get lacticAcidSolution => 'Acido lattico 15%';

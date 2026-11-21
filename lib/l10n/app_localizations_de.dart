@@ -2611,7 +2611,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get oxalicAcidRecipe =>
-      '3,2%ige Oxalsäurelösung zum Besprühen der Bienen.\nDosierung: ca. 50 ml pro Bienenvolk (5 ml pro Bienengang).';
+      '3,2%ige Oxalsäurelösung zum Beträufeln der Bienen.\nDosierung: ca. 50 ml pro Bienenvolk (5 ml pro Wabengasse).';
 
   @override
   String get lacticAcidSolution => 'Milchsäure 15%';

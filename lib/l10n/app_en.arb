@@ -1721,7 +1721,7 @@
     "@oxalicSolutionLiters": {},
     "oxalicColonies": "Number of colonies",
     "@oxalicColonies": {},
-    "oxalicAcidRecipe": "3.2% oxalic acid solution for dousing bees.\nDose: approximately 50 ml per colony (5 ml per bee alley).",
+    "oxalicAcidRecipe": "3.2% oxalic acid solution for dribbling on bees.\nDose: approximately 50 ml per colony (5 ml per seam of bees).",
     "@oxalicAcidRecipe": {},
     "lacticAcidSolution": "Lactic acid 15%",
     "@lacticAcidSolution": {},
