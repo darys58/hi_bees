@@ -2126,10 +2126,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get calculator => 'Calculadoras';
 
   @override
-  String get sugarSyrup32 => 'Jarabe de azucar 3:2';
+  String get sugarSyrup32 => 'Jarabe de azúcar 3:2';
 
   @override
-  String get sugar => 'Azucar';
+  String get sugar => 'Azúcar';
 
   @override
   String get water => 'Agua';
@@ -2156,16 +2156,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get syrupCalculator => 'Calculadora de jarabe';
 
   @override
-  String get sugarSyrup21 => 'Jarabe de azucar 2:1';
+  String get sugarSyrup21 => 'Jarabe de azúcar 2:1';
 
   @override
-  String get sugarSyrup11 => 'Jarabe de azucar 1:1';
+  String get sugarSyrup11 => 'Jarabe de azúcar 1:1';
 
   @override
-  String get honeySugarCake => 'Pasta de miel y azucar';
+  String get honeySugarCake => 'Pasta de miel y azúcar';
 
   @override
-  String get powderedSugar => 'Azucar\nglas';
+  String get powderedSugar => 'Azúcar\nglas';
 
   @override
   String get total => 'Total';
