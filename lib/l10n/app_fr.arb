@@ -1380,5 +1380,38 @@
     "newsletterActivation": "Je souhaite recevoir par e-mail les nouveautés et offres de Hey Maya (facultatif – le consentement peut être retiré à tout moment dans les Paramètres).",
     "newsletterOn": "Consentement aux nouveautés par e-mail enregistré.",
     "newsletterOff": "Consentement aux nouveautés par e-mail retiré.",
-    "newsletterError": "Impossible d’enregistrer la modification. Vérifiez votre connexion Internet et réessayez."
+    "newsletterError": "Impossible d’enregistrer la modification. Vérifiez votre connexion Internet et réessayez.",
+    "voiceFreeUntil": "Commande vocale gratuite jusqu’au {date}",
+    "@voiceFreeUntil": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "voiceDaysLeft": "{days, plural, =0{dernier jour aujourd’hui} =1{1 jour restant} other{{days} jours restants}}",
+    "@voiceDaysLeft": {
+        "placeholders": {
+            "days": {
+                "type": "int"
+            }
+        }
+    },
+    "voiceFreeEndingTitle": "La période gratuite se termine",
+    "voiceFreeEndingBody": "La commande vocale est gratuite jusqu’au {date}. Ensuite, la commande vocale et le travail d’équipe sont disponibles avec un abonnement annuel. Toutes les autres fonctions de l’application, y compris la sauvegarde dans le cloud, restent gratuites.",
+    "@voiceFreeEndingBody": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "voiceFreeEnded": "La période gratuite de la commande vocale s’est terminée : {date}",
+    "@voiceFreeEnded": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    }
 }

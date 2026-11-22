@@ -3431,4 +3431,34 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get newsletterError =>
       'Impossible d’enregistrer la modification. Vérifiez votre connexion Internet et réessayez.';
+
+  @override
+  String voiceFreeUntil(String date) {
+    return 'Commande vocale gratuite jusqu’au $date';
+  }
+
+  @override
+  String voiceDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours restants',
+      one: '1 jour restant',
+      zero: 'dernier jour aujourd’hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceFreeEndingTitle => 'La période gratuite se termine';
+
+  @override
+  String voiceFreeEndingBody(String date) {
+    return 'La commande vocale est gratuite jusqu’au $date. Ensuite, la commande vocale et le travail d’équipe sont disponibles avec un abonnement annuel. Toutes les autres fonctions de l’application, y compris la sauvegarde dans le cloud, restent gratuites.';
+  }
+
+  @override
+  String voiceFreeEnded(String date) {
+    return 'La période gratuite de la commande vocale s’est terminée : $date';
+  }
 }

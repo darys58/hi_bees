@@ -1380,5 +1380,38 @@
     "newsletterActivation": "Ich möchte von Hey Maya Neuigkeiten und Angebote per E-Mail erhalten (freiwillig – die Einwilligung kann jederzeit in den Einstellungen widerrufen werden).",
     "newsletterOn": "Einwilligung in Neuigkeiten per E-Mail gespeichert.",
     "newsletterOff": "Einwilligung in Neuigkeiten per E-Mail widerrufen.",
-    "newsletterError": "Die Änderung konnte nicht gespeichert werden. Prüfen Sie die Internetverbindung und versuchen Sie es erneut."
+    "newsletterError": "Die Änderung konnte nicht gespeichert werden. Prüfen Sie die Internetverbindung und versuchen Sie es erneut.",
+    "voiceFreeUntil": "Kostenlose Sprachsteuerung bis {date}",
+    "@voiceFreeUntil": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "voiceDaysLeft": "{days, plural, =0{heute letzter Tag} =1{noch 1 Tag} other{noch {days} Tage}}",
+    "@voiceDaysLeft": {
+        "placeholders": {
+            "days": {
+                "type": "int"
+            }
+        }
+    },
+    "voiceFreeEndingTitle": "Der kostenlose Zeitraum endet",
+    "voiceFreeEndingBody": "Die Sprachsteuerung ist bis {date} kostenlos. Danach sind Sprachsteuerung und Teamarbeit im Jahresabonnement verfügbar. Alle anderen Funktionen der App, einschließlich der Cloud-Sicherung, bleiben kostenlos.",
+    "@voiceFreeEndingBody": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "voiceFreeEnded": "Der kostenlose Zeitraum der Sprachsteuerung ist abgelaufen: {date}",
+    "@voiceFreeEnded": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    }
 }

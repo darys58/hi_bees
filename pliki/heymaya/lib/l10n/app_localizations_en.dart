@@ -3365,4 +3365,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get newsletterError =>
       'The change could not be saved. Check your internet connection and try again.';
+
+  @override
+  String voiceFreeUntil(String date) {
+    return 'Free voice control until $date';
+  }
+
+  @override
+  String voiceDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '1 day left',
+      zero: 'last day today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceFreeEndingTitle => 'The free period is ending';
+
+  @override
+  String voiceFreeEndingBody(String date) {
+    return 'Voice control is free until $date. After that, voice control and team work are available with a yearly subscription. All other app features, including the cloud backup, stay free.';
+  }
+
+  @override
+  String voiceFreeEnded(String date) {
+    return 'The free voice control period ended: $date';
+  }
 }

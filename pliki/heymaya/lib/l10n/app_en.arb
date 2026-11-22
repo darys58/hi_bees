@@ -2235,5 +2235,38 @@
     "newsletterActivation": "I want to receive news and offers from Hey Maya by e-mail (optional – consent can be withdrawn at any time in Settings).",
     "newsletterOn": "Consent to news by e-mail saved.",
     "newsletterOff": "Consent to news by e-mail withdrawn.",
-    "newsletterError": "The change could not be saved. Check your internet connection and try again."
+    "newsletterError": "The change could not be saved. Check your internet connection and try again.",
+    "voiceFreeUntil": "Free voice control until {date}",
+    "@voiceFreeUntil": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "voiceDaysLeft": "{days, plural, =0{last day today} =1{1 day left} other{{days} days left}}",
+    "@voiceDaysLeft": {
+        "placeholders": {
+            "days": {
+                "type": "int"
+            }
+        }
+    },
+    "voiceFreeEndingTitle": "The free period is ending",
+    "voiceFreeEndingBody": "Voice control is free until {date}. After that, voice control and team work are available with a yearly subscription. All other app features, including the cloud backup, stay free.",
+    "@voiceFreeEndingBody": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "voiceFreeEnded": "The free voice control period ended: {date}",
+    "@voiceFreeEnded": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    }
 }

@@ -32,9 +32,8 @@ import '../models/weather.dart';
 import '../models/infos.dart';
 import '../widgets/apiarys_item.dart';
 import '../widgets/note_priorytet_item.dart';
-import '../screens/voice_vosk_screen.dart';
-import '../screens/voice_subscription_screen.dart'; //zakup subskrypcji głosu
 import '../helpers/subskrypcja.dart';
+import '../widgets/koniec_okresu_bezplatnego.dart'; //pasek i okno o końcu okresu bezpłatnego głosu
 //import '../screens/subscription_screen.dart';
 import '../screens/settings_screen.dart';
 import '../screens/harvest_screen.dart';
@@ -1964,7 +1963,7 @@ class _ApiarysScreenState extends State<ApiarysScreen>
                           ),
                         ),
                       ),
-                      SizedBox(height: 100),
+                      SizedBox(height: 130), //stopka + pasek okresu bezpłatnego
                     ])),
       //=== stopka
       bottomSheet: globals.key == '' // bo wtedy jest ekran Aktywacji || globals.key == "bez_klucza"
@@ -1979,7 +1978,10 @@ class _ApiarysScreenState extends State<ApiarysScreen>
                   (globals.key == "bez_klucza" ||
                       (globals.jezyk != 'pl_PL' && globals.jezyk != 'en_US'))
             ? null
-            : Container(
+            //22.11.2026: nad przyciskami pasek o końcu bezpłatnego okresu głosu (30 dni przed)
+            : Column(mainAxisSize: MainAxisSize.min, children: [
+              const PasekOkresuBezplatnego(),
+              Container(
                 //margin:  EdgeInsets.only(bottom:15),
                 height: 100,
                 color: Colors.white,
@@ -2018,14 +2020,9 @@ class _ApiarysScreenState extends State<ApiarysScreen>
                             style: buttonStyle,
                             onPressed: () {
                               //od 08.10.2026: po końcu okresu (memory.ddo) bez aktywnej subskrypcji
-                              //ekran zakupu zamiast sterowania - plan_subskrypcja_glos.md pkt 2.2
-                              final memy = Provider.of<Memory>(context, listen: false).items;
-                              if (Subskrypcja.glosDostepny(memy.isNotEmpty ? memy[0].ddo : '')) {
-                                Navigator.of(context).pushNamed(VoiceVoskScreen.routeName);
-                              } else {
-                                Navigator.of(context).pushNamed(VoiceSubscriptionScreen.routeName,
-                                    arguments: {'zGlosu': true});
-                              }
+                              //ekran zakupu zamiast sterowania - plan_subskrypcja_glos.md pkt 2.2;
+                              //od 22.11.2026 w ostatnich 7 dniach okresu bezpłatnego raz okno z informacją
+                              otworzSterowanieGlosem(context);
                             },
                             child: Text(
                                 AppLocalizations.of(context)!.voiceControl,
@@ -2071,6 +2068,7 @@ class _ApiarysScreenState extends State<ApiarysScreen>
                 ],
               ),
             ),
+            ]),
     );
   }
 }

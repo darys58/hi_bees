@@ -3419,4 +3419,34 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get newsletterError =>
       'Impossibile salvare la modifica. Controlla la connessione a Internet e riprova.';
+
+  @override
+  String voiceFreeUntil(String date) {
+    return 'Controllo vocale gratuito fino al $date';
+  }
+
+  @override
+  String voiceDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'mancano $days giorni',
+      one: 'manca 1 giorno',
+      zero: 'oggi è l’ultimo giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceFreeEndingTitle => 'Il periodo gratuito sta per finire';
+
+  @override
+  String voiceFreeEndingBody(String date) {
+    return 'Il controllo vocale è gratuito fino al $date. Dopo, il controllo vocale e il lavoro di squadra sono disponibili con un abbonamento annuale. Tutte le altre funzioni dell’app, incluso il backup nel cloud, restano gratuite.';
+  }
+
+  @override
+  String voiceFreeEnded(String date) {
+    return 'Il periodo gratuito del controllo vocale è terminato: $date';
+  }
 }

@@ -53,9 +53,8 @@ import '../screens/move_hive_screen.dart';
 //import '../screens/vosk_poc_screen.dart'; //POC Faza 0 - test Vosk-PL. Zaremowany
 //razem z ikoną POC niżej w actions (inaczej flutter analyze zgłasza unused_import).
 //Odkomentować oba naraz, jeżeli ekran POC ma znów być dostępny.
-import '../screens/voice_vosk_screen.dart'; //sterowanie głosem na Vosku
-import '../screens/voice_subscription_screen.dart'; //zakup subskrypcji głosu
 import '../helpers/subskrypcja.dart';
+import '../widgets/koniec_okresu_bezplatnego.dart'; //pasek i okno o końcu okresu bezpłatnego głosu
 import '../helpers/prawa_zespolu.dart'; //blokady w bazie właściciela (etap 2 część B)
 import '../helpers/ustawienia_bazy.dart'; //lokalizacje pasiek i typy uli w chmurze (08.10.2026)
 //import '../models/apiarys.dart';
@@ -2191,7 +2190,7 @@ class _ApiarysScreenState extends State<ApiarysScreen>
                           ),
                         ),
                       ),
-                      SizedBox(height: 100),
+                      SizedBox(height: 130), //stopka + pasek okresu bezpłatnego
                     ])),
       //=== stopka
       //W tej (androidowej) wersji stopka ma JEDEN przycisk: sterowanie głosem.
@@ -2213,7 +2212,10 @@ class _ApiarysScreenState extends State<ApiarysScreen>
                       (globals.jezyk != 'pl_PL' && globals.jezyk != 'en_US')) &&
                   !globals.czytnikQr())
           ? null
-          : Container(
+          //22.11.2026: nad przyciskami pasek o końcu bezpłatnego okresu głosu (30 dni przed)
+          : Column(mainAxisSize: MainAxisSize.min, children: [
+            const PasekOkresuBezplatnego(),
+            Container(
               height: 100,
               color: Colors.white,
               child: Row(
@@ -2228,22 +2230,13 @@ class _ApiarysScreenState extends State<ApiarysScreen>
                         style: buttonStyle,
                         onPressed: () {
                           //od 08.10.2026: po końcu okresu (memory.ddo) bez aktywnej subskrypcji
-                          //ekran zakupu zamiast sterowania - plan_subskrypcja_glos.md pkt 2.2
-                          final memy = Provider.of<Memory>(context, listen: false).items;
-                          if (Subskrypcja.glosDostepny(memy.isNotEmpty ? memy[0].ddo : '')) {
-                            //ekran głosu ma własną sesję NFC (zastępuje tę z _startNfc)
-                            //i zamyka ją przy wyjściu - po powrocie wznawiamy naszą
-                            Navigator.of(context).pushNamed(VoiceVoskScreen.routeName).then((_) async {
-                              if (mounted && await NfcManager.instance.isAvailable()) _startNfc();
-                            });
-                          } else {
-                            //po zakupie ekran subskrypcji podmienia się na ekran głosu
-                            //(pushReplacementNamed) - ten sam powrót, to samo wznowienie NFC
-                            Navigator.of(context).pushNamed(VoiceSubscriptionScreen.routeName,
-                                arguments: {'zGlosu': true}).then((_) async {
-                              if (mounted && await NfcManager.instance.isAvailable()) _startNfc();
-                            });
-                          }
+                          //ekran zakupu zamiast sterowania - plan_subskrypcja_glos.md pkt 2.2;
+                          //od 22.11.2026 w ostatnich 7 dniach okresu bezpłatnego raz okno z informacją.
+                          //Ekran głosu ma własną sesję NFC (zastępuje tę z _startNfc) i zamyka ją
+                          //przy wyjściu - po powrocie (także przez ekran subskrypcji) wznawiamy naszą
+                          otworzSterowanieGlosem(context).then((_) async {
+                            if (mounted && await NfcManager.instance.isAvailable()) _startNfc();
+                          });
                         },
                         child: Text(
                             AppLocalizations.of(context)!.voiceControl,
@@ -2270,6 +2263,7 @@ class _ApiarysScreenState extends State<ApiarysScreen>
                 ],
               ),
             ),
+            ]),
       // //=== stopka (stara, z przyciskiem NFC - zostaje jako ślad po iOS)
       // bottomSheet:
       // // globals.key == '' || globals.key == "bez_klucza"

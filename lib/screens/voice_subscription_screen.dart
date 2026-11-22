@@ -153,7 +153,10 @@ class _VoiceSubscriptionScreenState extends State<VoiceSubscriptionScreen> {
             child: ListTile(
               leading: Icon(dostepny ? Icons.check_circle_outline : Icons.info_outline,
                   color: dostepny ? Colors.green : Colors.orange),
-              title: Text(dostepny ? l.subscryptionTo + dataDo : l.subEnded(dataDo)),
+              //22.11.2026: w okresie bezpłatnym (konto bez subskrypcji, także dawnej) inne napisy
+              title: Text(Subskrypcja.okresBezplatny
+                  ? (dostepny ? l.voiceFreeUntil(dataDo) : l.voiceFreeEnded(dataDo))
+                  : (dostepny ? l.subscryptionTo + dataDo : l.subEnded(dataDo))),
               subtitle: Subskrypcja.problemZPlatnoscia
                   ? Text(l.subBillingProblem)
                   : (Subskrypcja.nieOdnowiSie ? Text(l.subWillNotRenew) : null),

@@ -6582,6 +6582,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The change could not be saved. Check your internet connection and try again.'**
   String get newsletterError;
+
+  /// No description provided for @voiceFreeUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Free voice control until {date}'**
+  String voiceFreeUntil(String date);
+
+  /// No description provided for @voiceDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{last day today} =1{1 day left} other{{days} days left}}'**
+  String voiceDaysLeft(int days);
+
+  /// No description provided for @voiceFreeEndingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The free period is ending'**
+  String get voiceFreeEndingTitle;
+
+  /// No description provided for @voiceFreeEndingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice control is free until {date}. After that, voice control and team work are available with a yearly subscription. All other app features, including the cloud backup, stay free.'**
+  String voiceFreeEndingBody(String date);
+
+  /// No description provided for @voiceFreeEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'The free voice control period ended: {date}'**
+  String voiceFreeEnded(String date);
 }
 
 class _AppLocalizationsDelegate

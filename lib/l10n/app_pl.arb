@@ -1395,5 +1395,38 @@
     "newsletterActivation": "Chcę otrzymywać od Hey Maya e-mailem informacje o nowościach i ofertach (nieobowiązkowe – zgodę można wycofać w każdej chwili w Ustawieniach).",
     "newsletterOn": "Zapisano zgodę na informacje o nowościach.",
     "newsletterOff": "Wycofano zgodę na informacje o nowościach.",
-    "newsletterError": "Nie udało się zapisać zmiany. Sprawdź połączenie z internetem i spróbuj ponownie."
+    "newsletterError": "Nie udało się zapisać zmiany. Sprawdź połączenie z internetem i spróbuj ponownie.",
+    "voiceFreeUntil": "Bezpłatne sterowanie głosem do {date}",
+    "@voiceFreeUntil": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "voiceDaysLeft": "{days, plural, =0{dziś ostatni dzień} =1{został 1 dzień} few{zostały {days} dni} many{zostało {days} dni} other{zostało {days} dni}}",
+    "@voiceDaysLeft": {
+        "placeholders": {
+            "days": {
+                "type": "int"
+            }
+        }
+    },
+    "voiceFreeEndingTitle": "Bezpłatny okres się kończy",
+    "voiceFreeEndingBody": "Sterowanie głosem jest bezpłatne do {date}. Potem sterowanie głosem i praca zespołowa są dostępne w rocznej subskrypcji. Pozostałe funkcje aplikacji, w tym kopia danych w chmurze, zostają bezpłatne.",
+    "@voiceFreeEndingBody": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "voiceFreeEnded": "Bezpłatny okres sterowania głosem zakończył się: {date}",
+    "@voiceFreeEnded": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    }
 }

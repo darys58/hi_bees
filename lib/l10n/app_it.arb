@@ -1380,5 +1380,38 @@
     "newsletterActivation": "Desidero ricevere via e-mail novità e offerte di Hey Maya (facoltativo – il consenso può essere revocato in qualsiasi momento nelle Impostazioni).",
     "newsletterOn": "Consenso alle novità via e-mail salvato.",
     "newsletterOff": "Consenso alle novità via e-mail revocato.",
-    "newsletterError": "Impossibile salvare la modifica. Controlla la connessione a Internet e riprova."
+    "newsletterError": "Impossibile salvare la modifica. Controlla la connessione a Internet e riprova.",
+    "voiceFreeUntil": "Controllo vocale gratuito fino al {date}",
+    "@voiceFreeUntil": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "voiceDaysLeft": "{days, plural, =0{oggi è l’ultimo giorno} =1{manca 1 giorno} other{mancano {days} giorni}}",
+    "@voiceDaysLeft": {
+        "placeholders": {
+            "days": {
+                "type": "int"
+            }
+        }
+    },
+    "voiceFreeEndingTitle": "Il periodo gratuito sta per finire",
+    "voiceFreeEndingBody": "Il controllo vocale è gratuito fino al {date}. Dopo, il controllo vocale e il lavoro di squadra sono disponibili con un abbonamento annuale. Tutte le altre funzioni dell’app, incluso il backup nel cloud, restano gratuite.",
+    "@voiceFreeEndingBody": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "voiceFreeEnded": "Il periodo gratuito del controllo vocale è terminato: {date}",
+    "@voiceFreeEnded": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    }
 }

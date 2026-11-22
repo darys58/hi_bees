@@ -3378,4 +3378,34 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get newsletterError =>
       'Die Änderung konnte nicht gespeichert werden. Prüfen Sie die Internetverbindung und versuchen Sie es erneut.';
+
+  @override
+  String voiceFreeUntil(String date) {
+    return 'Kostenlose Sprachsteuerung bis $date';
+  }
+
+  @override
+  String voiceDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'noch $days Tage',
+      one: 'noch 1 Tag',
+      zero: 'heute letzter Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceFreeEndingTitle => 'Der kostenlose Zeitraum endet';
+
+  @override
+  String voiceFreeEndingBody(String date) {
+    return 'Die Sprachsteuerung ist bis $date kostenlos. Danach sind Sprachsteuerung und Teamarbeit im Jahresabonnement verfügbar. Alle anderen Funktionen der App, einschließlich der Cloud-Sicherung, bleiben kostenlos.';
+  }
+
+  @override
+  String voiceFreeEnded(String date) {
+    return 'Der kostenlose Zeitraum der Sprachsteuerung ist abgelaufen: $date';
+  }
 }

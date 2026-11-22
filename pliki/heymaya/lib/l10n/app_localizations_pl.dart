@@ -3373,4 +3373,36 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get newsletterError =>
       'Nie udało się zapisać zmiany. Sprawdź połączenie z internetem i spróbuj ponownie.';
+
+  @override
+  String voiceFreeUntil(String date) {
+    return 'Bezpłatne sterowanie głosem do $date';
+  }
+
+  @override
+  String voiceDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'zostało $days dni',
+      many: 'zostało $days dni',
+      few: 'zostały $days dni',
+      one: 'został 1 dzień',
+      zero: 'dziś ostatni dzień',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voiceFreeEndingTitle => 'Bezpłatny okres się kończy';
+
+  @override
+  String voiceFreeEndingBody(String date) {
+    return 'Sterowanie głosem jest bezpłatne do $date. Potem sterowanie głosem i praca zespołowa są dostępne w rocznej subskrypcji. Pozostałe funkcje aplikacji, w tym kopia danych w chmurze, zostają bezpłatne.';
+  }
+
+  @override
+  String voiceFreeEnded(String date) {
+    return 'Bezpłatny okres sterowania głosem zakończył się: $date';
+  }
 }

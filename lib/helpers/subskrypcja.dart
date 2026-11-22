@@ -122,6 +122,21 @@ class Subskrypcja {
     return !DateTime(teraz.year, teraz.month, teraz.day).isAfter(DateTime(d.year, d.month, d.day));
   }
 
+  //22.11.2026: konto w okresie BEZPŁATNYM - SDK zna stan konta (bez tego nie wiemy) i konto nigdy
+  //nie miało uprawnienia "voice" (także wygasłego). Wtedy ddo = koniec okresu bezpłatnego, a nie
+  //koniec opłaconej subskrypcji (serwer wpisuje do be_do późniejszą z dwóch dat).
+  static bool get okresBezplatny =>
+      _info != null && !aktywnaWSklepie && !_info!.entitlements.all.containsKey(uprawnienie);
+
+  //ile dni zostało do [ddo] ('RRRR-MM-DD', dzień włącznie): 0 = dziś ostatni dzień, ujemne = po
+  //terminie, null = nieczytelna data. Liczone na datach UTC - zmiana czasu nie gubi dnia.
+  static int? dniDoKonca(String ddo) {
+    final DateTime? d = DateTime.tryParse(ddo);
+    if (d == null) return null;
+    final DateTime t = DateTime.now();
+    return DateTime.utc(d.year, d.month, d.day).difference(DateTime.utc(t.year, t.month, t.day)).inDays;
+  }
+
   //data "sterowanie głosem do" do wyświetlenia, 'RRRR-MM-DD': późniejsza z ddo i końca subskrypcji
   //wg SDK (zaraz po zakupie serwer może jeszcze nie znać subskrypcji); bezterminowo = '9999-12-31'
   static String dataDo(String ddo) {
