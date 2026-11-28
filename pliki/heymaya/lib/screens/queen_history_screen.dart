@@ -8,6 +8,7 @@ import 'package:printing/printing.dart';
 
 import '../models/queen.dart';
 import '../models/info.dart';
+import '../models/infos.dart'; //provider wpisów - doładowanie ula edytowanego wpisu
 import '../helpers/db_helper.dart';
 import '../helpers/queen_helpers.dart';
 import '../helpers/parametr_nazwy.dart'; //nazwaParametru, wartoscWBiezacym
@@ -112,10 +113,24 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
     //etap 2 część B: edycja wpisu wymaga prawa do info; wyslany = ocena po arch
     if (!mogeZapisac(context, [czInfo],
         edycja: true, wyslany: wybrany.arch != 0)) return;
+    //infos_edit_screen szuka wpisu w providerze Infos, który trzyma tylko wpisy
+    //BIEŻĄCEGO ula. Wpis z kafelka historii może być z innego ula/pasieki -
+    //doładowujemy wpisy ula edytowanego wpisu przed navigate i przywracamy stan
+    //providera dla globals.pasiekaID/ulID po powrocie.
+    final infos = Provider.of<Infos>(context, listen: false);
+    await infos.fetchAndSetInfosForHive(wybrany.pasiekaNr, wybrany.ulNr);
+    if (!mounted) return;
     await Navigator.of(context).pushNamed(
       InfosEditScreen.routeName,
       arguments: {'idInfo': wybrany.id},
     );
+    if (!mounted) return;
+    //przywróć provider do bieżącego kontekstu, żeby inne ekrany widziały właściwe wpisy
+    if (globals.pasiekaID != 0 && globals.ulID != 0) {
+      await infos.fetchAndSetInfosForHive(globals.pasiekaID, globals.ulID);
+    } else if (globals.pasiekaID != 0) {
+      await infos.fetchAndSetInfosForApiary(globals.pasiekaID);
+    }
     if (!mounted) return;
     await _wczytajWpisyMatki(_queen!.id);
   }
