@@ -70,25 +70,35 @@ class _Raport2ScreenState extends State<Raport2Screen> {
 
     Provider.of<Hives>(context, listen: false)
       .fetchAndSetHives(globals.pasiekaID)
-      .then((_){ 
+      .then((_){
+        if (!mounted) return;
         final hivesDataAll = Provider.of<Hives>(context, listen: false);
-        final hivesAll = hivesDataAll.items; 
-        
-        for (var i = 0; i < hivesAll.length; i++) { 
-          allHivesNumbers.add(hivesAll[i].ulNr); //utworzenie listy wszystkich numerów uli do raportu
+        final hivesAll = hivesDataAll.items;
+
+        final nowyAll = <int>[];
+        for (var i = 0; i < hivesAll.length; i++) {
+          nowyAll.add(hivesAll[i].ulNr); //utworzenie listy wszystkich numerów uli do raportu
         }
-        
+
        //przygotowanie numerów uli do przedstawiania na wybranej stronie raportu
-        iloscUli = hivesAll.length; //ilośc wszystkich uli w pasiece
-        if (iloscUli % globals.raportIleUliNaStronie != 0) reszta = 1 ;//jezeli jest reszta z dzielenia (modulo) to reszta=1 bo trzeba wyświetlić jeszcze jedną, choć niepełną, stronę      
+        final nowaIlosc = hivesAll.length; //ilośc wszystkich uli w pasiece
+        final nowaReszta = (nowaIlosc % globals.raportIleUliNaStronie != 0) ? 1 : 0;//jezeli jest reszta z dzielenia (modulo) to reszta=1 bo trzeba wyświetlić jeszcze jedną, choć niepełną, stronę
         int koniecFor = 0;
         if (globals.raportNrStrony * globals.raportIleUliNaStronie <= hivesAll.length) koniecFor = globals.raportNrStrony * globals.raportIleUliNaStronie;
         else koniecFor = hivesAll.length;
-        
+
         //lista numerów raportowanych uli - numer strony i ile uli na stronie do raportowania
-        for (var i = globals.raportNrStrony * globals.raportIleUliNaStronie - globals.raportIleUliNaStronie; i < koniecFor; i++) { 
-          hivesNumbers.add(hivesAll[i].ulNr); //utworzenie listy numerów uli do raportu - dla pętli for 
+        final noweHives = <int>[];
+        for (var i = globals.raportNrStrony * globals.raportIleUliNaStronie - globals.raportIleUliNaStronie; i < koniecFor; i++) {
+          noweHives.add(hivesAll[i].ulNr); //utworzenie listy numerów uli do raportu - dla pętli for
         }
+
+        setState(() {
+          allHivesNumbers = nowyAll;
+          hivesNumbers = noweHives;
+          iloscUli = nowaIlosc;
+          reszta = nowaReszta;
+        });
     });
     
     if (_isInit) {
