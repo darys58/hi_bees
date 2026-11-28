@@ -324,23 +324,46 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
     return rocznik?.toString() ?? '';
   }
 
-  //Ile razy matka weszła w izolator w swoim życiu. Liczymy PRZEJŚCIA z nie-izolatora
-  //do izolatora (wartości "w izolatorze" lub "izolowana" parametru queenIs), żeby
-  //kilka wpisów "izolowana" w rzędzie liczyło się jako JEDNO wejście w izolator.
-  //"w klateczce" NIE liczy się jako izolator (wymaganie usera 28.11.2026).
-  int _liczbaIzolacji(BuildContext context) {
+  //Okresy izolacji matki (w dniach). Każdy przejście z nie-izolatora do izolatora
+  //(wartości "w izolatorze" lub "izolowana" parametru queenIs) otwiera okres,
+  //pierwsza inna wartość queenIs zamyka. "w klateczce" NIE liczy się jako izolator.
+  //Trwający okres - gdy po wejściu w izolator nie ma wyjścia - zamykamy datą dzisiejszą.
+  List<int> _okresyIzolacjiDni(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final String paramOgraniczenie = loc.queenIs;
-    int ile = 0;
-    bool poprzednioIzolator = false;
+    final List<int> dniOkresow = [];
+    DateTime? poczatekOkresu;
     for (final info in _queenInfos) {
       if (parametrWBiezacym(context, info.parametr) != paramOgraniczenie) continue;
+      if (info.data.length < 10) continue;
       final String w = wartoscWBiezacym(context, info.wartosc);
-      final bool teraz = (w == loc.inInsulator || w == loc.isolated);
-      if (teraz && !poprzednioIzolator) ile++;
-      poprzednioIzolator = teraz;
+      final bool izolator = (w == loc.inInsulator || w == loc.isolated);
+      final DateTime data = DateTime.parse(info.data.substring(0, 10));
+      if (izolator && poczatekOkresu == null) {
+        poczatekOkresu = data;
+      } else if (!izolator && poczatekOkresu != null) {
+        final int dni = data.difference(poczatekOkresu).inDays;
+        dniOkresow.add(dni);
+        poczatekOkresu = null;
+      }
     }
-    return ile;
+    if (poczatekOkresu != null) {
+      //okres trwa do dzisiaj
+      final int dni = DateTime.now().difference(poczatekOkresu).inDays;
+      dniOkresow.add(dni);
+    }
+    return dniOkresow;
+  }
+
+  //Tekst wartości dla wiersza Izolacja, zgodnie z formatem usera (28.11.2026):
+  //"Nx: a+b+... = SUMA dni" dla N>=2, "1x: a dni" dla pojedynczej, "0" dla braku.
+  String _izolacjeTekst(BuildContext context) {
+    final List<int> okresy = _okresyIzolacjiDni(context);
+    if (okresy.isEmpty) return '0';
+    final int suma = okresy.fold(0, (s, v) => s + v);
+    final String dniLoc = AppLocalizations.of(context)!.days;
+    if (okresy.length == 1) return '1x: ${okresy.first} $dniLoc';
+    return '${okresy.length}x: ${okresy.join('+')} = $suma $dniLoc';
   }
 
   //Wszystkie okresy pobytu matki w ulach, chronologicznie. Zmiana (pasiekaNr,ulNr)
@@ -753,7 +776,7 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
       return '$ulInfo   $od — $doTekst ($dni ${loc.days})';
     }
 
-    final int liczbaIzolacji = _liczbaIzolacji(context);
+    final String izolacjeTekst = _izolacjeTekst(context);
 
     Widget wiersz(String etykieta, String wartosc) {
       return Padding(
@@ -806,7 +829,7 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
                 padding: const EdgeInsets.only(top: 2, left: 10),
                 child: Text(opisOkresu(o), style: const TextStyle(fontSize: 14)),
               ),
-            wiersz(loc.queenHistoryIsolations, '$liczbaIzolacji'),
+            wiersz(loc.queenHistoryIsolations, izolacjeTekst),
           ],
         ),
       ),
