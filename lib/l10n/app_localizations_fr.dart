@@ -2053,6 +2053,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get queenHistoryMaxBrood => 'Couvain max';
 
   @override
+  String get queenHistoryIsolations => 'Isolements';
+
+  @override
   String get sElectDate => 'Sélectionnez une date';
 
   @override

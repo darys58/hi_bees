@@ -1326,6 +1326,8 @@
     "@queenHistoryHarvests": {},
     "queenHistoryMaxBrood": "Max brood",
     "@queenHistoryMaxBrood": {},
+    "queenHistoryIsolations": "Isolations",
+    "@queenHistoryIsolations": {},
     "sElectDate": "Select a date",
     "@sElectDate": {},
     "lOst":"Lost",

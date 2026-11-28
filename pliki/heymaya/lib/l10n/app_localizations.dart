@@ -4075,6 +4075,12 @@ abstract class AppLocalizations {
   /// **'Max brood'**
   String get queenHistoryMaxBrood;
 
+  /// No description provided for @queenHistoryIsolations.
+  ///
+  /// In en, this message translates to:
+  /// **'Isolations'**
+  String get queenHistoryIsolations;
+
   /// No description provided for @sElectDate.
   ///
   /// In en, this message translates to:

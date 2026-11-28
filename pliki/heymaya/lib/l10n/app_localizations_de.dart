@@ -2040,6 +2040,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get queenHistoryMaxBrood => 'Max. Brut';
 
   @override
+  String get queenHistoryIsolations => 'Isolierungen';
+
+  @override
   String get sElectDate => 'Datum wählen';
 
   @override

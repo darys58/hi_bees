@@ -38,10 +38,6 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
   bool _generatingPdf = false;
   List<Info> _queenInfos = [];
   Queen? _queen;
-  //Podsumowanie - policzone asynchronicznie z info (harvest) i ramka (zasob=2):
-  //null = jeszcze nie policzone, 0 = brak wpisów/ramek w okresach pobytu matki
-  int? _liczbaZbiorow;
-  int? _maxCzerwiu;
 
   @override
   void didChangeDependencies() {
@@ -62,8 +58,6 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
       _wczytajWpisyMatki(queenId).then((_) {
         if (!mounted) return;
         setState(() => _isLoading = false);
-        //zbiory i max czerwiu z bazy - po załadowaniu wpisów (z _queenInfos liczymy okresy)
-        _wczytajPodsumowanie(context);
       });
     }
   }
@@ -147,9 +141,6 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
     }
     if (!mounted) return;
     await _wczytajWpisyMatki(_queen!.id);
-    if (!mounted) return;
-    //po edycji wpisu okresy mogły się zmienić (data, ul) - przelicz podsumowanie
-    await _wczytajPodsumowanie(context);
   }
 
   //"9:05" -> 545. Czas jest w bazie jako H:mm (bez zera z przodu), więc
@@ -306,9 +297,18 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
     return markToIcon(markToKey(znak));
   }
 
-  //Najnowszy rocznik matki z wpisów "queenWasBornIn" (info.wartosc = rok jak "2025");
-  //null gdy brak wpisu albo wartość nieparsowalna.
-  int? _rocznikMatki(BuildContext context) {
+  //Rocznik matki jako "MM.YYYY" (miesiąc i rok z daty pozyskania queen.data,
+  //jak chciał user). Fallback: sam rok "YYYY" z najnowszego wpisu queenWasBornIn.
+  //Pusty tekst, gdy nie ma nic.
+  String _rocznikTekst(BuildContext context) {
+    //preferowana ścieżka: queen.data = "YYYY-MM-DD"
+    final String dq = _queen?.data ?? '';
+    if (dq.length >= 7 && dq != '0') {
+      final rok = dq.substring(0, 4);
+      final miesiac = dq.substring(5, 7);
+      return '$miesiac.$rok';
+    }
+    //fallback: najnowszy wpis queenWasBornIn (info.wartosc = tylko rok, 4 cyfry)
     final String paramRocznik = AppLocalizations.of(context)!.queenWasBornIn;
     int? rocznik;
     String najnowszaData = '';
@@ -321,7 +321,26 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
       rocznik = r;
       najnowszaData = info.data;
     }
-    return rocznik;
+    return rocznik?.toString() ?? '';
+  }
+
+  //Ile razy matka weszła w izolator w swoim życiu. Liczymy PRZEJŚCIA z nie-izolatora
+  //do izolatora (wartości "w izolatorze" lub "izolowana" parametru queenIs), żeby
+  //kilka wpisów "izolowana" w rzędzie liczyło się jako JEDNO wejście w izolator.
+  //"w klateczce" NIE liczy się jako izolator (wymaganie usera 28.11.2026).
+  int _liczbaIzolacji(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final String paramOgraniczenie = loc.queenIs;
+    int ile = 0;
+    bool poprzednioIzolator = false;
+    for (final info in _queenInfos) {
+      if (parametrWBiezacym(context, info.parametr) != paramOgraniczenie) continue;
+      final String w = wartoscWBiezacym(context, info.wartosc);
+      final bool teraz = (w == loc.inInsulator || w == loc.isolated);
+      if (teraz && !poprzednioIzolator) ile++;
+      poprzednioIzolator = teraz;
+    }
+    return ile;
   }
 
   //Wszystkie okresy pobytu matki w ulach, chronologicznie. Zmiana (pasiekaNr,ulNr)
@@ -354,57 +373,6 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
     return okresy;
   }
 
-  //Policzenie zbiorów i max czerwiu w okresach pobytu matki. Zbiory = liczba
-  //wpisów info kategoria='harvest' w (pasieka,ul,zakres dat) któregokolwiek
-  //okresu. Max czerwiu = max sumy wartosc wszystkich ramek z zasob=2 (czerw)
-  //dla (pasieka,ul,data) wpadającej w któryś z okresów. Jedno zapytanie do
-  //bazy dla info i jedno dla ramka - filtr w pamięci.
-  Future<void> _wczytajPodsumowanie(BuildContext context) async {
-    if (_queen == null) return;
-    final List<_OkresLokalizacji> okresy = _okresyLokalizacji(context);
-    bool wOkresie(String data, int pasieka, int ul) {
-      if (data.length < 10) return false;
-      final String d = data.substring(0, 10);
-      for (final o in okresy) {
-        if (o.pasieka != pasieka || o.ul != ul) continue;
-        if (d.compareTo(o.dataOd) < 0) continue;
-        final String gora = o.dataDo.isEmpty ? '9999-12-31' : o.dataDo;
-        if (d.compareTo(gora) > 0) continue;
-        return true;
-      }
-      return false;
-    }
-
-    final allInfo = await DBHelper.getData('info');
-    int zbiory = 0;
-    for (final item in allInfo) {
-      if (item['kategoria'] != 'harvest') continue;
-      if (!wOkresie(item['data']?.toString() ?? '',
-          item['pasiekaNr'] as int? ?? 0, item['ulNr'] as int? ?? 0)) continue;
-      zbiory++;
-    }
-
-    final allRamka = await DBHelper.getData('ramka');
-    final Map<String, int> czerwDzien = {};
-    for (final item in allRamka) {
-      if ((item['zasob'] as int? ?? 0) != 2) continue;
-      final String data = item['data']?.toString() ?? '';
-      final int pasieka = item['pasiekaNr'] as int? ?? 0;
-      final int ul = item['ulNr'] as int? ?? 0;
-      if (!wOkresie(data, pasieka, ul)) continue;
-      final int wart = int.tryParse(item['wartosc']?.toString() ?? '') ?? 0;
-      final String klucz = '${data.substring(0, 10)}|$pasieka|$ul';
-      czerwDzien[klucz] = (czerwDzien[klucz] ?? 0) + wart;
-    }
-    int maxCzerw = 0;
-    for (final v in czerwDzien.values) if (v > maxCzerw) maxCzerw = v;
-
-    if (!mounted) return;
-    setState(() {
-      _liczbaZbiorow = zbiory;
-      _maxCzerwiu = maxCzerw;
-    });
-  }
 
   //CSV historii matki (11.10.2026) - to samo co PDF: dane matki jako wiersze
   //"etykieta;wartość" (etykiety jak w PDF), potem tabela z jednym wierszem na
@@ -757,26 +725,19 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
   }
 
   //Karta "Podsumowanie" - między kartą danych matki a kafelkami historii.
-  //Sekcje (każda etykieta:wartość w jednej linii, poza listą lokalizacji):
-  //- Wiek: rocznik + w nawiasie liczba sezonów
+  //Sekcje:
+  //- Rocznik: miesiąc i rok z daty pozyskania (queen.data); fallback = sam rok
+  //  z najnowszego wpisu queenWasBornIn
   //- Lokalizacje: lista wszystkich okresów (pasieka/ul: data od — data do, N dni),
   //  ostatni trwający pokazany jako "DATA — teraz"
-  //- Przeglądy: liczba kafelków
-  //- Zbiory: liczba wpisów info harvest w okresach pobytu matki (kg/ml pominięte -
-  //  wymagałyby przeliczania przez tabelę zbiory i konfigurację dod1)
-  //- Maks. czerwiu: największa suma wartosc wszystkich ramek z zasob=2 w jednym
-  //  dniu w (pasieka,ul) będącym w okresie pobytu matki
+  //- Izolacja: liczba przejść non-izolator → izolator w całej historii matki;
+  //  "w klateczce" NIE liczy się jako izolator
   Widget _buildPodsumowanie(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final int? rocznik = _rocznikMatki(context);
-    final int? sezonow = rocznik != null ? DateTime.now().year - rocznik : null;
 
-    //Wiek: rocznik + sezony; jeśli brak rocznika - sam '-'
-    final String wiekTekst = rocznik == null
-        ? '-'
-        : (sezonow != null && sezonow > 0
-            ? '$rocznik  ($sezonow)'
-            : '$rocznik');
+    //Rocznik: miesiąc.rok z queen.data, fallback rok z info
+    final String rocznikTekst = _rocznikTekst(context).isEmpty
+        ? '-' : _rocznikTekst(context);
 
     //Lokalizacje: wszystkie okresy chronologicznie
     final List<_OkresLokalizacji> okresy = _okresyLokalizacji(context);
@@ -792,8 +753,7 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
       return '$ulInfo   $od — $doTekst ($dni ${loc.days})';
     }
 
-    //Przeglądy: liczba kafelków
-    final int liczbaPrzegladow = _kafelki().length;
+    final int liczbaIzolacji = _liczbaIzolacji(context);
 
     Widget wiersz(String etykieta, String wartosc) {
       return Padding(
@@ -829,7 +789,7 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
               loc.queenHistorySummary,
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
-            wiersz(loc.queenHistoryAge, wiekTekst),
+            wiersz(loc.qUeenBorn, rocznikTekst),
             //Lokalizacje: etykieta + wcięta lista okresów; jeśli pusta - myślnik
             Padding(
               padding: const EdgeInsets.only(top: 4),
@@ -846,10 +806,7 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
                 padding: const EdgeInsets.only(top: 2, left: 10),
                 child: Text(opisOkresu(o), style: const TextStyle(fontSize: 14)),
               ),
-            wiersz(loc.queenHistoryInspections, '$liczbaPrzegladow'),
-            //Zbiory/Maks. czerwiu - "..." dopóki asynchroniczne policzenie się nie skończy
-            wiersz(loc.queenHistoryHarvests, _liczbaZbiorow?.toString() ?? '...'),
-            wiersz(loc.queenHistoryMaxBrood, _maxCzerwiu?.toString() ?? '...'),
+            wiersz(loc.queenHistoryIsolations, '$liczbaIzolacji'),
           ],
         ),
       ),

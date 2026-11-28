@@ -2040,6 +2040,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get queenHistoryMaxBrood => 'Maks. czerwiu';
 
   @override
+  String get queenHistoryIsolations => 'Izolacja';
+
+  @override
   String get sElectDate => 'Wybierz datę';
 
   @override

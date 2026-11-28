@@ -2045,6 +2045,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get queenHistoryMaxBrood => 'Máx. cría';
 
   @override
+  String get queenHistoryIsolations => 'Aislamientos';
+
+  @override
   String get sElectDate => 'Seleccionar fecha';
 
   @override
