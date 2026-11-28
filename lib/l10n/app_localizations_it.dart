@@ -2021,6 +2021,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get queenHistorySelectEntry => 'Seleziona la voce da modificare';
 
   @override
+  String get queenHistorySummary => 'Riepilogo';
+
+  @override
+  String get queenHistoryAge => 'Età';
+
+  @override
+  String get queenHistoryDisconnected => 'Scollegata';
+
+  @override
+  String get queenHistoryInspections => 'Ispezioni';
+
+  @override
   String get sElectDate => 'Seleziona una data';
 
   @override

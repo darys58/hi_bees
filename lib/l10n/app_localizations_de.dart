@@ -2020,6 +2020,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get queenHistorySelectEntry => 'Eintrag zum Bearbeiten wählen';
 
   @override
+  String get queenHistorySummary => 'Übersicht';
+
+  @override
+  String get queenHistoryAge => 'Alter';
+
+  @override
+  String get queenHistoryDisconnected => 'Entfernt';
+
+  @override
+  String get queenHistoryInspections => 'Durchsichten';
+
+  @override
   String get sElectDate => 'Datum wählen';
 
   @override

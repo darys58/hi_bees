@@ -4027,6 +4027,30 @@ abstract class AppLocalizations {
   /// **'Select entry to edit'**
   String get queenHistorySelectEntry;
 
+  /// No description provided for @queenHistorySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get queenHistorySummary;
+
+  /// No description provided for @queenHistoryAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get queenHistoryAge;
+
+  /// No description provided for @queenHistoryDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnected'**
+  String get queenHistoryDisconnected;
+
+  /// No description provided for @queenHistoryInspections.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspections'**
+  String get queenHistoryInspections;
+
   /// No description provided for @sElectDate.
   ///
   /// In en, this message translates to:

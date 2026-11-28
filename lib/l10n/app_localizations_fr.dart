@@ -2029,6 +2029,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get queenHistorySelectEntry => 'Sélectionner l\'entrée à modifier';
 
   @override
+  String get queenHistorySummary => 'Résumé';
+
+  @override
+  String get queenHistoryAge => 'Âge';
+
+  @override
+  String get queenHistoryDisconnected => 'Retirée';
+
+  @override
+  String get queenHistoryInspections => 'Visites';
+
+  @override
   String get sElectDate => 'Sélectionnez une date';
 
   @override

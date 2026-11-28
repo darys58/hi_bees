@@ -289,6 +289,48 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
     return markToIcon(markToKey(znak));
   }
 
+  //Najnowszy rocznik matki z wpisów "queenWasBornIn" (info.wartosc = rok jak "2025");
+  //null gdy brak wpisu albo wartość nieparsowalna.
+  int? _rocznikMatki(BuildContext context) {
+    final String paramRocznik = AppLocalizations.of(context)!.queenWasBornIn;
+    int? rocznik;
+    String najnowszaData = '';
+    for (final info in _queenInfos) {
+      if (parametrWBiezacym(context, info.parametr) != paramRocznik) continue;
+      if (info.wartosc.length < 4) continue;
+      if (info.data.compareTo(najnowszaData) < 0) continue;
+      final int? r = int.tryParse(info.wartosc.substring(0, 4));
+      if (r == null) continue;
+      rocznik = r;
+      najnowszaData = info.data;
+    }
+    return rocznik;
+  }
+
+  //Ostatni wpis "matki brak" / "nie ma" (odłączenie); null gdy nie ma.
+  Info? _ostatnieOdlaczenie(BuildContext context) {
+    for (int i = _queenInfos.length - 1; i >= 0; i--) {
+      final info = _queenInfos[i];
+      if (_wpisZnaku(context, info) && _brakMatki(context, info)) return info;
+      if (info.id.endsWith(kIdOdlaczeniaMatki)) return info;
+    }
+    return null;
+  }
+
+  //Ostatnie podłączenie matki do ula, w którym jest obecnie (queen.pasieka/ul).
+  //Z _wpisyPodlaczenia szukamy wpisu z pasieką/ulem bieżącej matki o najpóźniejszej dacie.
+  Info? _ostatniePodlaczenieWBiezacymUlu(BuildContext context) {
+    if (_queen == null || _queen!.ul == 0) return null;
+    final Set<String> podl = _wpisyPodlaczenia(context);
+    Info? wynik;
+    for (final info in _queenInfos) {
+      if (!podl.contains(info.id)) continue;
+      if (info.pasiekaNr != _queen!.pasieka || info.ulNr != _queen!.ul) continue;
+      wynik = info; //_queenInfos jest rosnąco - ostatni pasujący wygrywa
+    }
+    return wynik;
+  }
+
   //CSV historii matki (11.10.2026) - to samo co PDF: dane matki jako wiersze
   //"etykieta;wartość" (etykiety jak w PDF), potem tabela z jednym wierszem na
   //kafelek; cechy z jednego dnia w jednej komórce, jedna pod drugą.
@@ -639,6 +681,94 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
     }
   }
 
+  //Karta "Podsumowanie" - między kartą danych matki a kafelkami historii.
+  //Trzy linie (etykieta: wartość): Wiek (rocznik + sezon), Stan (stracona/
+  //odłączona/w ulu od DATA (N dni)), Przeglądy (liczba kafelków).
+  //Zbiory i max czerwiu dołożymy osobnym commitem (wymagają kwerend do bazy).
+  Widget _buildPodsumowanie(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final queen = _queen!;
+    final int? rocznik = _rocznikMatki(context);
+    final int? sezonow = rocznik != null ? DateTime.now().year - rocznik : null;
+
+    //Wiek: rocznik + sezony; jeśli brak rocznika - sam '-'
+    final String wiekTekst = rocznik == null
+        ? '-'
+        : (sezonow != null && sezonow > 0
+            ? '$rocznik  ($sezonow)'
+            : '$rocznik');
+
+    //Stan: Stracona DATA / Odłączona DATA / Pasieka X / Ul Y od DATA (N dni)
+    String stanTekst;
+    if (queen.dataStraty.isNotEmpty && queen.dataStraty != '0') {
+      stanTekst = '${loc.lOst} ${_zmienDatePelna(queen.dataStraty)}';
+    } else if (queen.ul == 0) {
+      final Info? wpis = _ostatnieOdlaczenie(context);
+      stanTekst = wpis != null
+          ? '${loc.queenHistoryDisconnected} ${_zmienDatePelna(wpis.data)}'
+          : loc.queenHistoryDisconnected;
+    } else {
+      final Info? wpis = _ostatniePodlaczenieWBiezacymUlu(context);
+      final String ulInfo = '${loc.aPiary} ${queen.pasieka} / ${loc.hIve} ${queen.ul}';
+      if (wpis != null && wpis.data.length >= 10) {
+        final DateTime dataPodl = DateTime.parse(wpis.data.substring(0, 10));
+        final int dni = DateTime.now().difference(dataPodl).inDays;
+        stanTekst = '$ulInfo   ${_zmienDatePelna(wpis.data)} ($dni ${loc.days})';
+      } else {
+        stanTekst = ulInfo;
+      }
+    }
+
+    //Przeglądy: liczba kafelków
+    final int liczbaPrzegladow = _kafelki().length;
+
+    Widget wiersz(String etykieta, String wartosc) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: RichText(
+          text: TextSpan(
+            style: const TextStyle(color: Colors.black),
+            children: [
+              TextSpan(
+                text: '$etykieta: ',
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+              ),
+              TextSpan(
+                text: wartosc,
+                style: const TextStyle(fontSize: 14),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              loc.queenHistorySummary,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            wiersz(loc.queenHistoryAge, wiekTekst),
+            //stan bez etykiety - sam opis (Stracona DATA / Odłączona DATA / Pasieka X / Ul Y ...)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(stanTekst, style: const TextStyle(fontSize: 14)),
+            ),
+            wiersz(loc.queenHistoryInspections, '$liczbaPrzegladow'),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_isLoading || _queen == null) {
@@ -758,6 +888,10 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
               ),
             ),
           ),
+
+          // --- Segment 2: Podsumowanie (wiek, stan, liczba przeglądów) ---
+          //bazuje na _queenInfos i polach queen - bez dodatkowych zapytań do bazy
+          _buildPodsumowanie(context),
 
           // --- Kolejne segmenty: wpisy z info kategoria "queen" ---
           //wpisy z tego samego dnia i ula bez uwag = jeden kafelek, cechy jedna pod drugą

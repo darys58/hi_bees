@@ -2016,6 +2016,18 @@ class AppLocalizationsPl extends AppLocalizations {
   String get queenHistorySelectEntry => 'Wybierz wpis do edycji';
 
   @override
+  String get queenHistorySummary => 'Podsumowanie';
+
+  @override
+  String get queenHistoryAge => 'Wiek';
+
+  @override
+  String get queenHistoryDisconnected => 'Odłączona';
+
+  @override
+  String get queenHistoryInspections => 'Przeglądy';
+
+  @override
   String get sElectDate => 'Wybierz datę';
 
   @override
