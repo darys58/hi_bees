@@ -266,20 +266,14 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
     return wynik;
   }
 
-  //Kafelki historii (11.10.2026, prośba usera). Wpisy BEZ uwag z tej samej daty
-  //i tego samego ula idą do jednego kafelka - przegląd zapisuje każdą cechę matki
-  //osobnym wpisem, więc jeden dzień dawał kilka kafelków z tym samym nagłówkiem.
-  //Wpis z uwagą zostaje osobno (uwaga dotyczy tej jednej cechy). Kafelek zbiorczy
-  //stoi w miejscu pierwszego wpisu dnia; kolejność jak w _queenInfos.
-  //Ul w kluczu: matkę przeniesioną tego samego dnia do innego ula widać w dwóch.
+  //Kafelki historii: wszystkie wpisy z tej samej daty i tego samego ula idą do
+  //JEDNEGO kafelka - cechy jedna pod drugą, uwagi (nawet z kilku wpisów) pod
+  //spodem. Ul w kluczu: matkę przeniesioną tego samego dnia do innego ula widać
+  //w dwóch kafelkach. Kolejność jak w _queenInfos.
   List<List<Info>> _kafelki() {
     final List<List<Info>> kafelki = [];
     final Map<String, List<Info>> zbiorcze = {};
     for (final info in _queenInfos) {
-      if (info.uwagi.trim().isNotEmpty) {
-        kafelki.add([info]);
-        continue;
-      }
       final String klucz = '${info.data}|${info.pasiekaNr}|${info.ulNr}';
       final List<Info>? grupa = zbiorcze[klucz];
       if (grupa != null) {
@@ -456,6 +450,11 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
               ? '${_opisWpisu(context, w)} (${loc.queenConnectedToHive})'
               : _opisWpisu(context, w))
           .join('\n');
+      //wszystkie niepuste uwagi z wpisów kafelka, jedna pod drugą
+      final String uwagiText = kafelki[i]
+          .map((w) => w.uwagi.trim())
+          .where((u) => u.isNotEmpty)
+          .join('\n');
       wiersze.add([
         '${i + 1}',
         '${info.pasiekaNr}/${info.ulNr}',
@@ -463,7 +462,7 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
         info.czas,
         _cleanTemp(info.temp),
         infoText,
-        info.uwagi,
+        uwagiText,
       ]);
     }
     await udostepnijCsv(context, 'historia_matki_ID${queen.id}', wiersze);
@@ -630,8 +629,8 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
       );
 
       List<List<pw.Widget>> tableData = [];
-      //jeden wiersz na kafelek z ekranu - cechy z tego samego dnia i ula bez uwag
-      //razem, jedna pod drugą (11.10.2026)
+      //jeden wiersz na kafelek z ekranu - cechy z tego samego dnia i ula razem,
+      //jedna pod drugą; wszystkie niepuste uwagi z kafelka też razem
       final List<List<Info>> kafelki = _kafelki();
       final Set<String> podlaczenia = _wpisyPodlaczenia(context);
       for (int i = 0; i < kafelki.length; i++) {
@@ -641,7 +640,12 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
                 ? '${_opisWpisu(context, w)} (${loc.queenConnectedToHive})'
                 : _opisWpisu(context, w))
             .join('\n');
-        
+        //wszystkie niepuste uwagi z wpisów kafelka, jedna pod drugą
+        final String uwagiText = kafelki[i]
+            .map((w) => w.uwagi.trim())
+            .where((u) => u.isNotEmpty)
+            .join('\n');
+
         // Czyść temperaturę - zostaw tylko cyfry, minus, kropkę i dodaj °C
         final tempClean = _cleanTemp(info.temp);
         tableData.add([
@@ -671,7 +675,7 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
           ),
           pw.Padding(
             padding: const pw.EdgeInsets.all(2),
-            child: pw.Text(info.uwagi, style: cellStyle),
+            child: pw.Text(uwagiText, style: cellStyle),
           ),
         ]);
       }
@@ -1015,13 +1019,14 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
                             ],
                           ),
                         ),
-                    // Wiersz 3: uwagi (tylko kafelek pojedynczy - zbiorczy uwag nie ma)
-                    if (grupa.first.uwagi.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 2, left: 40),
-                        child: Text(grupa.first.uwagi,
-                            style: const TextStyle(fontSize: 14, fontStyle: FontStyle.italic), ),
-                      ),
+                    // Wiersz 3: uwagi - WSZYSTKIE niepuste z wpisów kafelka, jedna pod drugą
+                    for (final info in grupa)
+                      if (info.uwagi.trim().isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2, left: 40),
+                          child: Text(info.uwagi,
+                              style: const TextStyle(fontSize: 14, fontStyle: FontStyle.italic), ),
+                        ),
                   ],
                 ),
               ),
