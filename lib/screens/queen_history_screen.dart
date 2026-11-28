@@ -324,35 +324,36 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
     return rocznik?.toString() ?? '';
   }
 
-  //Okresy izolacji matki (w dniach). Każdy przejście z nie-izolatora do izolatora
-  //(wartości "w izolatorze" lub "izolowana" parametru queenIs) otwiera okres,
-  //pierwsza inna wartość queenIs zamyka. "w klateczce" NIE liczy się jako izolator.
-  //Trwający okres - gdy po wejściu w izolator nie ma wyjścia - zamykamy datą dzisiejszą.
+  //Okresy izolacji matki (w dniach). Izolacja = KAŻDE ograniczenie matki
+  //(queenIs != "wolna") trwające POWYŻEJ 10 dni - niezależnie od wartości
+  //(w izolatorze, izolowana, w klateczce) traktowane jednakowo (wymaganie
+  //usera 28.11.2026: "nie ważne jak zdefiniowane: izolacja czy zamknięta").
+  //Otwieramy okres pierwszym wpisem queenIs!=wolna, zamykamy pierwszym
+  //wpisem queenIs=wolna. Brak zamknięcia - do dzisiaj. Filtr >10 dni na końcu.
   List<int> _okresyIzolacjiDni(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final String paramOgraniczenie = loc.queenIs;
-    final List<int> dniOkresow = [];
+    final List<int> wszystkie = [];
     DateTime? poczatekOkresu;
     for (final info in _queenInfos) {
       if (parametrWBiezacym(context, info.parametr) != paramOgraniczenie) continue;
       if (info.data.length < 10) continue;
       final String w = wartoscWBiezacym(context, info.wartosc);
-      final bool izolator = (w == loc.inInsulator || w == loc.isolated);
+      final bool ograniczona = (w != loc.freed); //każda wartość poza "wolna" to ograniczenie
       final DateTime data = DateTime.parse(info.data.substring(0, 10));
-      if (izolator && poczatekOkresu == null) {
+      if (ograniczona && poczatekOkresu == null) {
         poczatekOkresu = data;
-      } else if (!izolator && poczatekOkresu != null) {
-        final int dni = data.difference(poczatekOkresu).inDays;
-        dniOkresow.add(dni);
+      } else if (!ograniczona && poczatekOkresu != null) {
+        wszystkie.add(data.difference(poczatekOkresu).inDays);
         poczatekOkresu = null;
       }
     }
     if (poczatekOkresu != null) {
       //okres trwa do dzisiaj
-      final int dni = DateTime.now().difference(poczatekOkresu).inDays;
-      dniOkresow.add(dni);
+      wszystkie.add(DateTime.now().difference(poczatekOkresu).inDays);
     }
-    return dniOkresow;
+    //izolacja = okres > 10 dni
+    return wszystkie.where((d) => d > 10).toList();
   }
 
   //Tekst wartości dla wiersza Izolacja, zgodnie z formatem usera (28.11.2026):
