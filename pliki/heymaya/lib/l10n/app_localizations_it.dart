@@ -2027,6 +2027,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get queenHistoryInspections => 'Ispezioni';
 
   @override
+  String get queenHistoryLocations => 'Posizioni';
+
+  @override
+  String get queenHistoryNow => 'ora';
+
+  @override
+  String get queenHistoryHarvests => 'Raccolti';
+
+  @override
+  String get queenHistoryMaxBrood => 'Max covata';
+
+  @override
   String get sElectDate => 'Seleziona una data';
 
   @override

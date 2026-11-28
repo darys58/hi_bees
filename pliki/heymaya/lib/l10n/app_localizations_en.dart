@@ -2019,6 +2019,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get queenHistoryInspections => 'Inspections';
 
   @override
+  String get queenHistoryLocations => 'Locations';
+
+  @override
+  String get queenHistoryNow => 'now';
+
+  @override
+  String get queenHistoryHarvests => 'Harvests';
+
+  @override
+  String get queenHistoryMaxBrood => 'Max brood';
+
+  @override
   String get sElectDate => 'Select a date';
 
   @override

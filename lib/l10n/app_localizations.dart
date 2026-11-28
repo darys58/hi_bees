@@ -4050,6 +4050,30 @@ abstract class AppLocalizations {
   /// **'Inspections'**
   String get queenHistoryInspections;
 
+  /// No description provided for @queenHistoryLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Locations'**
+  String get queenHistoryLocations;
+
+  /// No description provided for @queenHistoryNow.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get queenHistoryNow;
+
+  /// No description provided for @queenHistoryHarvests.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvests'**
+  String get queenHistoryHarvests;
+
+  /// No description provided for @queenHistoryMaxBrood.
+  ///
+  /// In en, this message translates to:
+  /// **'Max brood'**
+  String get queenHistoryMaxBrood;
+
   /// No description provided for @sElectDate.
   ///
   /// In en, this message translates to:

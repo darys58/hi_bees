@@ -2025,6 +2025,18 @@ class AppLocalizationsPl extends AppLocalizations {
   String get queenHistoryInspections => 'Przeglądy';
 
   @override
+  String get queenHistoryLocations => 'Lokalizacje';
+
+  @override
+  String get queenHistoryNow => 'teraz';
+
+  @override
+  String get queenHistoryHarvests => 'Zbiory';
+
+  @override
+  String get queenHistoryMaxBrood => 'Maks. czerwiu';
+
+  @override
   String get sElectDate => 'Wybierz datę';
 
   @override
