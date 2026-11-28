@@ -4015,6 +4015,12 @@ abstract class AppLocalizations {
   /// **'connected to the hive'**
   String get queenConnectedToHive;
 
+  /// No description provided for @queenDisconnectedFromHive.
+  ///
+  /// In en, this message translates to:
+  /// **'disconnected from the hive'**
+  String get queenDisconnectedFromHive;
+
   /// No description provided for @sElectDate.
   ///
   /// In en, this message translates to:

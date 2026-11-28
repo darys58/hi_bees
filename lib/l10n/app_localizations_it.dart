@@ -2015,6 +2015,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get queenConnectedToHive => 'collegata all\'arnia';
 
   @override
+  String get queenDisconnectedFromHive => 'scollegata dall\'arnia';
+
+  @override
   String get sElectDate => 'Seleziona una data';
 
   @override

@@ -2006,6 +2006,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get queenConnectedToHive => 'connected to the hive';
 
   @override
+  String get queenDisconnectedFromHive => 'disconnected from the hive';
+
+  @override
   String get sElectDate => 'Select a date';
 
   @override

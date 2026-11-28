@@ -167,7 +167,12 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
     }
         if (p == ' ' + loc.queen) { //znak
       if (v == loc.missing || v == loc.gone) {
-        return const Icon(Icons.dangerous_outlined, size: 20.0, color: Color.fromARGB(255, 255, 0, 0));
+        //odłączenie matki - ikonka wylogowania (symetryczna do Icons.login
+        //dla podłączenia); tooltip "odłączona od ula" w bieżącym języku
+        return Tooltip(
+          message: loc.queenDisconnectedFromHive,
+          child: const Icon(Icons.logout, size: 20.0, color: Color.fromARGB(255, 255, 0, 0)),
+        );
       }
       final List<Widget> ikona = markToIcon(markToKey(v));
       return ikona.isEmpty ? null : ikona.first;

@@ -2014,6 +2014,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get queenConnectedToHive => 'dem Volk zugesetzt';
 
   @override
+  String get queenDisconnectedFromHive => 'vom Volk entfernt';
+
+  @override
   String get sElectDate => 'Datum wählen';
 
   @override

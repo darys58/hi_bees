@@ -2007,6 +2007,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get queenConnectedToHive => 'podłączona do ula';
 
   @override
+  String get queenDisconnectedFromHive => 'odłączona od ula';
+
+  @override
   String get sElectDate => 'Wybierz datę';
 
   @override

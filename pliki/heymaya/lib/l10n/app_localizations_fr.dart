@@ -2014,6 +2014,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get queenConnectedToHive => 'introduite dans la ruche';
 
   @override
+  String get queenDisconnectedFromHive => 'retirée de la ruche';
+
+  @override
   String get sElectDate => 'Sélectionnez une date';
 
   @override

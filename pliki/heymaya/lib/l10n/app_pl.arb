@@ -660,6 +660,7 @@
     "qrReaderQr": "Kod QR",
     "qrReaderQrDesc": "Na stronie startowej przycisk QR uruchamia skaner aparatem",
     "queenConnectedToHive": "podłączona do ula",
+    "queenDisconnectedFromHive": "odłączona od ula",
     "sElectDate": "Wybierz datę",
     "lOst":"Stracona",
     "qUeens": "Matki",

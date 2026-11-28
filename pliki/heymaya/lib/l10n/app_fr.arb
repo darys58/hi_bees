@@ -660,6 +660,7 @@
     "qrReaderQr": "Code QR",
     "qrReaderQrDesc": "Sur l'écran d'accueil, le bouton QR ouvre le scanner de l'appareil photo",
     "queenConnectedToHive": "introduite dans la ruche",
+    "queenDisconnectedFromHive": "retirée de la ruche",
     "sElectDate": "Sélectionnez une date",
     "lOst": "Perdue",
     "qUeens": "Reines",

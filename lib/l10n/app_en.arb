@@ -1306,6 +1306,8 @@
     "@qrReaderQrDesc": {},
     "queenConnectedToHive": "connected to the hive",
     "@queenConnectedToHive": {},
+    "queenDisconnectedFromHive": "disconnected from the hive",
+    "@queenDisconnectedFromHive": {},
     "sElectDate": "Select a date",
     "@sElectDate": {},
     "lOst":"Lost",

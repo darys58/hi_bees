@@ -2009,6 +2009,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get queenConnectedToHive => 'associada à colmeia';
 
   @override
+  String get queenDisconnectedFromHive => 'removida da colmeia';
+
+  @override
   String get sElectDate => 'Selecione uma data';
 
   @override

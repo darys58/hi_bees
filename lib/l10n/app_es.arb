@@ -660,6 +660,7 @@
     "qrReaderQr": "Código QR",
     "qrReaderQrDesc": "En la pantalla de inicio el botón QR abre el escáner de la cámara",
     "queenConnectedToHive": "conectada a la colmena",
+    "queenDisconnectedFromHive": "desconectada de la colmena",
     "sElectDate": "Seleccionar fecha",
     "lOst": "Perdida",
     "qUeens": "Reinas",
