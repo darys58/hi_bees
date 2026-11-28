@@ -1308,6 +1308,8 @@
     "@queenConnectedToHive": {},
     "queenDisconnectedFromHive": "disconnected from the hive",
     "@queenDisconnectedFromHive": {},
+    "queenHistorySelectEntry": "Select entry to edit",
+    "@queenHistorySelectEntry": {},
     "sElectDate": "Select a date",
     "@sElectDate": {},
     "lOst":"Lost",

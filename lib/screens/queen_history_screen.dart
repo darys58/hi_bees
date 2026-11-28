@@ -12,6 +12,8 @@ import '../helpers/db_helper.dart';
 import '../helpers/queen_helpers.dart';
 import '../helpers/parametr_nazwy.dart'; //nazwaParametru, wartoscWBiezacym
 import '../helpers/eksport_helper.dart'; //menu PDF/CSV, zapis CSV
+import '../helpers/prawa_zespolu.dart'; //blokady w bazie właściciela (etap 2 część B)
+import '../screens/infos_edit_screen.dart'; //ekran edycji wpisu z kafelka historii
 import '../globals.dart' as globals;
 
 class QueenHistoryScreen extends StatefulWidget {
@@ -44,42 +46,77 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
         _queen = queens.first;
       }
 
-      // Pobranie info bezpośrednio z bazy (bez modyfikacji providera Infos)
-      // Filtrowanie po ID matki w polu pogoda - ze wszystkich pasiek i uli
-      DBHelper.getData('info').then((dataList) {
-        _queenInfos = dataList
-            .map((item) => Info(
-                  id: item['id'],
-                  data: item['data'],
-                  pasiekaNr: item['pasiekaNr'],
-                  ulNr: item['ulNr'],
-                  kategoria: item['kategoria'],
-                  parametr: item['parametr'],
-                  wartosc: item['wartosc'],
-                  miara: item['miara'],
-                  pogoda: item['pogoda'],
-                  temp: item['temp'],
-                  czas: item['czas'],
-                  uwagi: item['uwagi'],
-                  arch: item['arch'],
-                ))
-            .where((info) =>
-                info.kategoria == 'queen' &&
-                info.pogoda == queenId.toString())
-            .toList();
-
-        // Sortowanie od najstarszego do najmłodszego
-        //w obrębie dnia po godzinie - kolejność cech w kafelku zbiorczym
-        _queenInfos.sort((a, b) {
-          final int d = a.data.compareTo(b.data);
-          return d != 0 ? d : _minuty(a.czas).compareTo(_minuty(b.czas));
-        });
-
-        setState(() {
-          _isLoading = false;
-        });
+      _wczytajWpisyMatki(queenId).then((_) {
+        if (!mounted) return;
+        setState(() => _isLoading = false);
       });
     }
+  }
+
+  //Pobranie wpisów info kategorii queen tej matki z bazy (po ID w info.pogoda),
+  //posortowane od najstarszego. Wywoływane przy wejściu i po powrocie z edycji
+  //wpisu (klikanie kafelka historii), żeby odświeżyć zmienioną wartość/uwagi.
+  Future<void> _wczytajWpisyMatki(int queenId) async {
+    final dataList = await DBHelper.getData('info');
+    final wpisy = dataList
+        .map((item) => Info.fromMap(item))
+        .where((info) =>
+            info.kategoria == 'queen' &&
+            info.pogoda == queenId.toString())
+        .toList();
+
+    //Sortowanie od najstarszego do najmłodszego; w obrębie dnia po godzinie -
+    //kolejność cech w kafelku zbiorczym
+    wpisy.sort((a, b) {
+      final int d = a.data.compareTo(b.data);
+      return d != 0 ? d : _minuty(a.czas).compareTo(_minuty(b.czas));
+    });
+
+    if (!mounted) return;
+    setState(() => _queenInfos = wpisy);
+  }
+
+  //Edycja wpisu po kliknięciu kafelka historii. Kafelek zbiorczy (kilka wpisów
+  //z jednego dnia i ula) najpierw pokazuje listę wyboru - która cecha ma iść
+  //do edycji. Po powrocie z infos_edit_screen przeładowujemy _queenInfos, żeby
+  //zmieniona wartość/uwagi od razu były widać na historii.
+  Future<void> _edytujKafelek(List<Info> grupa) async {
+    if (grupa.isEmpty || _queen == null) return;
+    final loc = AppLocalizations.of(context)!;
+    final Info? wybrany = grupa.length == 1
+        ? grupa.first
+        : await showDialog<Info>(
+            context: context,
+            builder: (ctx) => SimpleDialog(
+              title: Text(loc.queenHistorySelectEntry),
+              children: [
+                for (final w in grupa)
+                  SimpleDialogOption(
+                    onPressed: () => Navigator.of(ctx).pop(w),
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: 30,
+                          child: Center(child: _ikonaCechy(context, w)),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(child: Text(_opisWpisu(context, w))),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          );
+    if (wybrany == null || !mounted) return;
+    //etap 2 część B: edycja wpisu wymaga prawa do info; wyslany = ocena po arch
+    if (!mogeZapisac(context, [czInfo],
+        edycja: true, wyslany: wybrany.arch != 0)) return;
+    await Navigator.of(context).pushNamed(
+      InfosEditScreen.routeName,
+      arguments: {'idInfo': wybrany.id},
+    );
+    if (!mounted) return;
+    await _wczytajWpisyMatki(_queen!.id);
   }
 
   //"9:05" -> 545. Czas jest w bazie jako H:mm (bez zera z przodu), więc
@@ -708,12 +745,17 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
 
           // --- Kolejne segmenty: wpisy z info kategoria "queen" ---
           //wpisy z tego samego dnia i ula bez uwag = jeden kafelek, cechy jedna pod drugą
+          //dotknięcie kafelka otwiera edycję wpisu w infos_edit_screen; przy kilku
+          //wpisach najpierw dialog wyboru (queenHistorySelectEntry)
           for (final grupa in _kafelki())
             Card(
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Padding(
+              child: InkWell(
+                borderRadius: BorderRadius.circular(8),
+                onTap: () => _edytujKafelek(grupa),
+                child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -764,6 +806,7 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
                       ),
                   ],
                 ),
+              ),
               ),
             ),
         ],

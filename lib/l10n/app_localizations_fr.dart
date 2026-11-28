@@ -2026,6 +2026,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get queenDisconnectedFromHive => 'retirée de la ruche';
 
   @override
+  String get queenHistorySelectEntry => 'Sélectionner l\'entrée à modifier';
+
+  @override
   String get sElectDate => 'Sélectionnez une date';
 
   @override

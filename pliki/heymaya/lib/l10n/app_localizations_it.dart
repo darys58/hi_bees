@@ -2012,6 +2012,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get queenDisconnectedFromHive => 'scollegata dall\'arnia';
 
   @override
+  String get queenHistorySelectEntry => 'Seleziona la voce da modificare';
+
+  @override
   String get sElectDate => 'Seleziona una data';
 
   @override

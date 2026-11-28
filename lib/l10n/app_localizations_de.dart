@@ -2017,6 +2017,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get queenDisconnectedFromHive => 'vom Volk entfernt';
 
   @override
+  String get queenHistorySelectEntry => 'Eintrag zum Bearbeiten wählen';
+
+  @override
   String get sElectDate => 'Datum wählen';
 
   @override

@@ -4021,6 +4021,12 @@ abstract class AppLocalizations {
   /// **'disconnected from the hive'**
   String get queenDisconnectedFromHive;
 
+  /// No description provided for @queenHistorySelectEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Select entry to edit'**
+  String get queenHistorySelectEntry;
+
   /// No description provided for @sElectDate.
   ///
   /// In en, this message translates to:
