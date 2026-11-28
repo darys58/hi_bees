@@ -58,8 +58,9 @@ class _QueenHistoryScreenState extends State<QueenHistoryScreen> {
   //wpisu (klikanie kafelka historii), żeby odświeżyć zmienioną wartość/uwagi.
   Future<void> _wczytajWpisyMatki(int queenId) async {
     final dataList = await DBHelper.getData('info');
+    //DBHelper.getData zwraca Map<dynamic,dynamic> - trzeba przekonwertować dla Info.fromMap
     final wpisy = dataList
-        .map((item) => Info.fromMap(item))
+        .map((item) => Info.fromMap(Map<String, dynamic>.from(item)))
         .where((info) =>
             info.kategoria == 'queen' &&
             info.pogoda == queenId.toString())
