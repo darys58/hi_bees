@@ -21,6 +21,8 @@ import '../helpers/powierzchnia_ramki.dart'; //dmZWpisu - powierzchnia węzy z w
 import '../helpers/db_helper.dart';
 import '../helpers/photo_helper.dart'; //jestFilm - film wśród zdjęć ula
 import '../widgets/film_widgets.dart'; //miniatura i odtwarzacz filmu ula
+import 'queen_history_screen.dart'; //kliknięcie kafelka Matka -> historia tej matki
+import 'frames_screen.dart'; //kliknięcie kafelka Przegląd ramek -> ostatni przegląd
 
 class SummaryScreen extends StatefulWidget {
   static const routeName = '/screen-summary';
@@ -515,7 +517,20 @@ class _SummaryScreenState extends State<SummaryScreen> {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Padding(
+            //kliknięcie w kafelek -> ekran ramek z ostatnim przeglądem (29.11.2026)
+            child: InkWell(
+              borderRadius: BorderRadius.circular(8),
+              onTap: () {
+                globals.pasiekaID = hive.pasiekaNr;
+                globals.ulID = hive.ulNr;
+                globals.dataInspekcji = hive.przeglad; //najnowsza data przeglądu
+                globals.ikonaInspekcji = hive.ikona; //kolor ikony ula/przeglądu
+                Navigator.of(context).pushNamed(
+                  FramesScreen.routeName,
+                  arguments: hive.ulNr,
+                );
+              },
+              child: Padding(
               padding: const EdgeInsets.all(12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -648,6 +663,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 ],
               ),
             ),
+            ),
           ),
 
           // --- Segment: Galeria zdjęć ---
@@ -748,6 +764,17 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   children: [
                     for (int qi = 0; qi < _queens.length; qi++) ...[
                       if (qi > 0) const SizedBox(height: 8),
+                      //kliknięcie w dane matki -> historia tej matki (29.11.2026)
+                      InkWell(
+                        onTap: () {
+                          Navigator.of(context).pushNamed(
+                            QueenHistoryScreen.routeName,
+                            arguments: {'queenId': _queens[qi].id},
+                          );
+                        },
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
                       // Wiersz 1: ID, linia (bold), rasa
                       RichText(
                         text: TextSpan(
@@ -867,6 +894,9 @@ class _SummaryScreenState extends State<SummaryScreen> {
                             ],
                           ),
                         ),
+                          ],
+                        ),
+                      ),
                     ],
                   ],
                 ),
